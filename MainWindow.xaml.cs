@@ -210,6 +210,48 @@ public partial class MainWindow : Window
         FontPreviewText.FontWeight = key is "tajawal_comfort" or "cairo_comfort" ? FontWeights.Bold : FontWeights.SemiBold;
     }
 
+    private async void CheckUpdateBtn_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy) return;
+        SetBusy(true, "جارٍ التحقق من التحديث...");
+        UpdateInfo info;
+        try
+        {
+            string token = UpdateService.EffectiveToken(_cfg.GithubToken);
+            info = await Task.Run(() => UpdateService.CheckForUpdateAsync(UpdateService.DefaultRepoUrl, UpdateService.CurrentVersion, token));
+        }
+        catch (Exception ex)
+        {
+            SetBusy(false, "");
+            AddLog(LogKind.Error, $"تعذر التحقق من التحديث: {ex.Message}");
+            ShowToast("تعذر التحقق من التحديث", ToastKind.Error);
+            return;
+        }
+        SetBusy(false, "");
+
+        if (info.Failed)
+        {
+            AddLog(LogKind.Error, info.Error ?? "تعذر التحقق من التحديث.");
+            ShowToast("تعذر التحقق من التحديث", ToastKind.Error);
+            return;
+        }
+        if (!info.Available)
+        {
+            AddLog(LogKind.Success, $"التحقق من التحديث: أنت على أحدث إصدار ({UpdateService.CurrentVersionLabel}).");
+            ShowToast("أنت على أحدث إصدار");
+            return;
+        }
+        if (string.IsNullOrEmpty(info.DownloadUrl))
+        {
+            AddLog(LogKind.Warn, $"إصدار أحدث {info.Tag} بدون ملف تحديث منشور.");
+            ShowToast("الإصدار الأحدث بدون ملف تحميل", ToastKind.Warn);
+            return;
+        }
+        AddLog(LogKind.Info, $"يوجد إصدار جديد {info.Tag} — جارٍ تنزيل {info.AssetName}...");
+        ShowToast($"يوجد تحديث جديد: {info.Tag}", ToastKind.Info);
+        await ApplyUpdateAsync(info);
+    }
+
     private async Task ApplyUpdateAsync(UpdateInfo info)
     {
         if (_busy || string.IsNullOrEmpty(info.DownloadUrl)) return;
@@ -582,6 +624,7 @@ public partial class MainWindow : Window
         ModsBtn.IsEnabled = !busy;
         VodkaLauncherBtn.IsEnabled = !busy;
         PathsBtn.IsEnabled = !busy;
+        CheckUpdateBtn.IsEnabled = !busy;
 
         var rotate = (RotateTransform)InstallSpinner.RenderTransform;
         if (busy)

@@ -322,6 +322,8 @@
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="6"/>
                                     <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="6"/>
+                                    <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
 
                                 <Button x:Name="TranslationBtn" Grid.Row="0" Grid.Column="0" Style="{StaticResource ToolButton}" Click="TranslationBtn_Click" ToolTip="افتح مجلد ملفات الترجمة القابلة للتعديل">
@@ -356,6 +358,13 @@
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="&#xE8A7;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource Text2}" VerticalAlignment="Center"/>
                                         <TextBlock Text="لانشر VODKA" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="CheckUpdateBtn" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource ToolButton}" Click="CheckUpdateBtn_Click" ToolTip="يتحقق من أحدث إصدار وينزّله ويثبّته إن وُجد إصدار أحدث">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource Gold}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="التحقق من التحديث" Margin="6,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Button>
 
