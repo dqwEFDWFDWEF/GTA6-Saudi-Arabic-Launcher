@@ -9,7 +9,7 @@
     <RootNamespace>Gta6SaudiLauncher</RootNamespace>
     <ApplicationTitle>دَليل — Daleel Hub</ApplicationTitle>
     <ApplicationIcon>Assets\daleel.ico</ApplicationIcon>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
