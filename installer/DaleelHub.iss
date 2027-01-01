@@ -7,7 +7,7 @@
   #define AppExe "..\publish\GTA6-Saudi-Arabic-Launcher.exe"
 #endif
 #define AppName "دَليل — Daleel Hub"
-#define AppVersion "2.0.0"
+#define AppVersion "2.0.1"
 #define AppPublisher "فريق دَليل"
 #define AppExeName "GTA6-Saudi-Arabic-Launcher.exe"
 
