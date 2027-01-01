@@ -97,9 +97,7 @@ public static class LocalizationCore
                     cfg.Enabled = s.Enabled;
                     cfg.SubtitlesOnly = s.SubtitlesOnly;
                     cfg.GithubRepoUrl = UpdateService.DefaultRepoUrl;
-                    cfg.GithubToken = string.IsNullOrWhiteSpace(s.GithubToken)
-                        ? UpdateService.DefaultToken
-                        : s.GithubToken.Trim();
+                    cfg.GithubToken = UpdateService.EffectiveToken(s.GithubToken);
                     cfg.WindowWidth = s.WindowWidth;
                     cfg.WindowHeight = s.WindowHeight;
                     cfg.WindowLeft = s.WindowLeft;
