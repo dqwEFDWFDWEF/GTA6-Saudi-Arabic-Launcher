@@ -1,0 +1,476 @@
+<UserControl x:Class="Gta6SaudiLauncher.Views.LocalizationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft"
+             FontFamily="{StaticResource AppFont}"
+             Foreground="{StaticResource Text1}"
+             UseLayoutRounding="True" SnapsToDevicePixels="True"
+             SizeChanged="View_SizeChanged">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Page header -->
+        <Grid Grid.Row="0" Margin="28,22,26,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="التعريب" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Text1}"/>
+                <TextBlock Text="تثبيت الترجمة العربية الفصيحة وتشغيل GTA VI عبر VODKA" FontSize="12.5"
+                           Foreground="{StaticResource Text2}" Margin="0,4,0,0"/>
+            </StackPanel>
+            <Border Grid.Column="1" CornerRadius="9" Background="#241F12" BorderBrush="#4A3B1B" BorderThickness="1"
+                    Padding="10,5" VerticalAlignment="Center">
+                <TextBlock Text="v2.0 · MSA" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource GoldBright}"/>
+            </Border>
+        </Grid>
+
+        <!-- Content -->
+        <ScrollViewer x:Name="BodyScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled" Focusable="False" Padding="0,0,0,0">
+            <Grid x:Name="ColumnsGrid" Margin="28,2,26,22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="ColA" Width="*"/>
+                    <ColumnDefinition x:Name="ColGap" Width="14"/>
+                    <ColumnDefinition x:Name="ColB" Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel x:Name="StackA" Grid.Column="0">
+                    <!-- ======== Dashboard card ======== -->
+                    <Border x:Name="CardDashboard" CornerRadius="16" BorderThickness="1" Padding="16,12" SnapsToDevicePixels="True">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="1,0" EndPoint="0,1">
+                                <GradientStop Color="#1C1A16" Offset="0"/>
+                                <GradientStop Color="#14181F" Offset="0.5"/>
+                                <GradientStop Color="#12151B" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.BorderBrush>
+                            <SolidColorBrush Color="#2B2B2E"/>
+                        </Border.BorderBrush>
+
+                        <StackPanel>
+                            <!-- identity row -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Width="44" Height="44" CornerRadius="13" Margin="0,0,12,0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#F6D476" Offset="0"/>
+                                            <GradientStop Color="#DBA63A" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="VI" FontSize="17" FontWeight="Bold" Foreground="#1B1404"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="تعريب GTA VI" FontSize="19" FontWeight="Bold" Foreground="{StaticResource Text1}"/>
+                                    <TextBlock Text="عربي فصيح كامل • VODKA 0.9.2 • Xbox 1.0.2.1" FontSize="11"
+                                               Foreground="{StaticResource Text2}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+
+                                <Border Grid.Column="2" CornerRadius="9" Background="#241F12" BorderBrush="#4A3B1B" BorderThickness="1"
+                                        Padding="9,4" VerticalAlignment="Top" Margin="8,2,0,0">
+                                    <TextBlock Text="v2.0 · MSA" FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource GoldBright}"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- status chips -->
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border x:Name="InstalledChip" Grid.Column="0" CornerRadius="10" Background="{StaticResource WarnSoft}" Padding="10,4">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="InstalledDot" Width="6" Height="6" Fill="{StaticResource Warn}" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="InstalledText" Text="غير مثبّت" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource Warn}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border x:Name="EnabledChip" Grid.Column="1" CornerRadius="10" Background="{StaticResource GoldSoft}" Padding="10,4" Margin="8,0,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="EnabledDot" Width="6" Height="6" Fill="{StaticResource Gold}" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="EnabledText" Text="التعريب مفعّل" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource GoldBright}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border x:Name="SourceChip" Grid.Column="3" CornerRadius="10" Background="#181D26" Padding="10,4" VerticalAlignment="Center">
+                                    <TextBlock x:Name="SourceText" Text="المصدر: —" FontSize="10.5" Foreground="{StaticResource Text2}"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- coverage -->
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="نسبة اكتمال الترجمة" FontSize="11.5" Foreground="{StaticResource Text2}"/>
+                                    <TextBlock x:Name="CoverageDetail" Text="—" FontSize="10.5" Foreground="{StaticResource Text3}" Margin="0,2,0,0"/>
+                                </StackPanel>
+
+                                <TextBlock x:Name="CoverageValue" Grid.Column="1" Text="—" FontSize="27" FontWeight="Bold"
+                                           Foreground="{StaticResource Text1}" VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <!-- progress -->
+                            <Grid x:Name="ProgressTrack" Height="8" Margin="0,8,0,0" ClipToBounds="True" SizeChanged="ProgressTrack_SizeChanged">
+                                <Border CornerRadius="4" Background="#1F2530"/>
+                                <Border x:Name="ProgressFill" CornerRadius="4" HorizontalAlignment="Right" Width="0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="1,0" EndPoint="0,0">
+                                            <GradientStop Color="#F6D476" Offset="0"/>
+                                            <GradientStop Color="#D9A63B" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                            </Grid>
+
+                            <!-- stats -->
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" CornerRadius="11" Background="#0F1319" BorderBrush="#1E242E" BorderThickness="1" Padding="10,7">
+                                    <StackPanel>
+                                        <TextBlock Text="نصوص مترجمة" FontSize="10.5" Foreground="{StaticResource Text3}"/>
+                                        <TextBlock x:Name="StatCount" Text="—" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource Text1}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" CornerRadius="11" Background="#0F1319" BorderBrush="#1E242E" BorderThickness="1" Padding="10,7">
+                                    <StackPanel>
+                                        <TextBlock Text="حجم الحزمة" FontSize="10.5" Foreground="{StaticResource Text3}"/>
+                                        <TextBlock x:Name="StatSize" Text="—" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource Text1}" Margin="0,2,0,0"
+                                                   FlowDirection="LeftToRight" HorizontalAlignment="Right"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="4" CornerRadius="11" Background="#0F1319" BorderBrush="#1E242E" BorderThickness="1" Padding="10,7">
+                                    <StackPanel>
+                                        <TextBlock Text="ملفات اللعبة" FontSize="10.5" Foreground="{StaticResource Text3}"/>
+                                        <TextBlock x:Name="StatFiles" Text="—" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource Text1}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ======== Settings card ======== -->
+                    <Border x:Name="CardSettings" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="16,12">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="إعدادات التشغيل" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="تُحفظ تلقائياً" FontSize="10.5" Foreground="{StaticResource Text3}" VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <Grid Margin="0,9,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="82"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="الخط العربي" FontSize="12" Foreground="{StaticResource Text2}" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="FontCombo" Grid.Column="1" Style="{StaticResource ModernCombo}"
+                                          ItemsSource="{Binding FontLabels}" SelectedIndex="{Binding FontIndex, Mode=TwoWay}"/>
+                            </Grid>
+
+                            <Border Margin="0,9,0,0" CornerRadius="10" Background="#0F1319" BorderBrush="#1E242E" BorderThickness="1" Padding="12,9">
+                                <StackPanel>
+                                    <TextBlock Text="معاينة الخط قبل التشغيل" FontSize="10" Foreground="{StaticResource Text3}"/>
+                                    <TextBlock x:Name="FontPreviewText" Text="السرعة 1 / 2 / 3  •  الكاميرا 1 / 4  •  نسخة 2.0"
+                                               FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource Text1}"
+                                               Margin="0,4,0,0" FlowDirection="RightToLeft" TextAlignment="Right"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="FontPreviewSub" Text="مرحباً بك في ليونيدا — الترجمة العربية الفصحى الكاملة"
+                                               FontSize="12" Foreground="{StaticResource Text2}" Margin="0,3,0,0"
+                                               FlowDirection="RightToLeft" TextAlignment="Right"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Height="1" Background="#1E242D" Margin="0,9,0,0"/>
+
+                            <CheckBox x:Name="EnabledToggle" Style="{StaticResource Switch}" Height="42"
+                                      IsChecked="{Binding Enabled, Mode=TwoWay}"
+                                      AutomationProperties.Name="تفعيل التعريب">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="تفعيل التعريب" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource Text1}"/>
+                                    <TextBlock Text="يُطبَّق التعريب عند تشغيل اللعبة عبر VODKA" FontSize="10.5" Foreground="{StaticResource Text3}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </CheckBox>
+
+                            <CheckBox x:Name="SubsToggle" Style="{StaticResource Switch}" Height="42"
+                                      IsChecked="{Binding SubtitlesOnly, Mode=TwoWay}"
+                                      AutomationProperties.Name="الحوارات فقط">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="الحوارات فقط" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource Text1}"/>
+                                    <TextBlock Text="ترجمة نصوص الحوارات دون عناصر القوائم والواجهة" FontSize="10.5" Foreground="{StaticResource Text3}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </CheckBox>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel x:Name="StackB" Grid.Column="2">
+                    <!-- ======== Actions ======== -->
+                    <StackPanel x:Name="ActionsPanel">
+                        <!-- Primary install -->
+                        <Button x:Name="InstallBtn" Style="{StaticResource PrimaryButton}" Command="{Binding InstallCommand}"
+                                AutomationProperties.Name="تثبيت / تحديث التعريب">
+                            <Grid>
+                                <StackPanel x:Name="InstallContent" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="16" VerticalAlignment="Center"/>
+                                    <TextBlock Text="تثبيت / تحديث التعريب" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel x:Name="InstallBusy" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                                    <Ellipse x:Name="InstallSpinner" Width="15" Height="15" Stroke="#1B1404" StrokeThickness="2"
+                                             StrokeDashArray="1.6 2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                             RenderTransformOrigin="0.5,0.5" VerticalAlignment="Center">
+                                        <Ellipse.RenderTransform>
+                                            <RotateTransform Angle="0"/>
+                                        </Ellipse.RenderTransform>
+                                    </Ellipse>
+                                    <TextBlock x:Name="InstallBusyText" Text="{Binding BusyText}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+
+                        <!-- Launch row -->
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button x:Name="LaunchArabicBtn" Grid.Column="0" Style="{StaticResource EmeraldButton}"
+                                    Command="{Binding LaunchArabicCommand}" AutomationProperties.Name="تشغيل بالتعريب">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE768;" FontFamily="{StaticResource IconFont}" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock Text="تشغيل بالتعريب" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="LaunchPlainBtn" Grid.Column="2" Style="{StaticResource GhostButton}"
+                                    Command="{Binding LaunchPlainCommand}" AutomationProperties.Name="تشغيل بدون تعريب">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE768;" FontFamily="{StaticResource IconFont}" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock Text="تشغيل بدون تعريب" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <!-- Tools grid -->
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="6"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="6"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Button x:Name="TranslationBtn" Grid.Row="0" Grid.Column="0" Style="{StaticResource ToolButton}"
+                                    Command="{Binding TranslationFolderCommand}" ToolTip="افتح مجلد ملفات الترجمة القابلة للتعديل">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource Gold}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="مجلد الترجمة" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="ModsBtn" Grid.Row="0" Grid.Column="2" Style="{StaticResource ToolButton}"
+                                    Command="{Binding ModsFolderCommand}" ToolTip="افتح مجلد mods داخل VODKA">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource Text2}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="مجلد mods" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="RebuildBtn" Grid.Row="2" Grid.Column="0" Style="{StaticResource ToolButton}"
+                                    Command="{Binding RebuildCommand}" ToolTip="أعد بناء الحزمة من ملفات TSV المعدلة">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE72C;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource Text2}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="إعادة بناء الحزمة" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="ImportBtn" Grid.Row="2" Grid.Column="2" Style="{StaticResource ToolButton}"
+                                    Command="{Binding ImportCommand}" ToolTip="استورد ملف TSV معدل ودمجه في الحزمة">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE8B5;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource Text2}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="استيراد تعديل TSV" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="VodkaLauncherBtn" Grid.Row="4" Grid.Column="0" Style="{StaticResource ToolButton}"
+                                    Command="{Binding VodkaLauncherCommand}" ToolTip="افتح لانشر VODKA لإدارة الـ Native mods">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE8A7;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource Text2}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="لانشر VODKA" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="PathsBtn" Grid.Row="4" Grid.Column="2" Style="{StaticResource ToolButton}"
+                                    Click="PathsBtn_Click" IsEnabled="{Binding IsNotBusy}" ToolTip="إظهار أو إخفاء مسارات اللعبة و VODKA">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE707;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{StaticResource Text2}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="PathsBtnLabel" Text="إظهار المسارات" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="&#xE70D;" FontFamily="{StaticResource IconFont}" FontSize="10" Foreground="{StaticResource Text3}" Margin="6,1,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                        <TextBlock.RenderTransform>
+                                            <RotateTransform x:Name="PathsChevron" Angle="0"/>
+                                        </TextBlock.RenderTransform>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- ======== Paths (collapsible) ======== -->
+                    <Border x:Name="PathsClip" Height="0" ClipToBounds="True">
+                        <Border x:Name="PathsCard" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="16,12" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="المسارات" Style="{StaticResource CardTitle}"/>
+
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="52"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="اللعبة" FontSize="11.5" Foreground="{StaticResource Text2}" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="GameBox" Grid.Column="1" Style="{StaticResource ModernTextBox}"
+                                             Text="{Binding GameDir, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                             FlowDirection="LeftToRight" TextAlignment="Left"
+                                             AutomationProperties.Name="مسار اللعبة"
+                                             ToolTip="المجلد اللي فيه game_scarlett_master.exe"
+                                             KeyDown="PathBox_KeyDown"/>
+                                    <Button Grid.Column="3" Style="{StaticResource ToolButton}" Width="38" Height="36" Padding="0"
+                                            Click="BrowseGame_Click" ToolTip="اختر مجلد اللعبة">
+                                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource Text2}"/>
+                                    </Button>
+                                </Grid>
+
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="52"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="VODKA" FontSize="11.5" Foreground="{StaticResource Text2}" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="VodkaBox" Grid.Column="1" Style="{StaticResource ModernTextBox}"
+                                             Text="{Binding VodkaDir, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                             FlowDirection="LeftToRight" TextAlignment="Left"
+                                             AutomationProperties.Name="مسار VODKA"
+                                             ToolTip="المجلد اللي فيه vodka.exe"
+                                             KeyDown="PathBox_KeyDown"/>
+                                    <Button Grid.Column="3" Style="{StaticResource ToolButton}" Width="38" Height="36" Padding="0"
+                                            Click="BrowseVodka_Click" ToolTip="اختر مجلد VODKA">
+                                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource Text2}"/>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <!-- ======== Log card ======== -->
+                    <Border x:Name="CardLog" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="16,14">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="سجل العمليات" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
+                                    <Border CornerRadius="8" Background="#1B212B" Padding="7,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Log.Count}" FontSize="10" Foreground="{StaticResource Text2}"/>
+                                    </Border>
+                                </StackPanel>
+                                <Button x:Name="ClearLogBtn" Grid.Column="1" Style="{StaticResource MiniButton}"
+                                        Command="{Binding ClearLogCommand}" ToolTip="مسح كل السجلات">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="&#xE74D;" FontFamily="{StaticResource IconFont}" FontSize="11" VerticalAlignment="Center"/>
+                                        <TextBlock Text="مسح" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+
+                            <Border Margin="0,6,0,0" CornerRadius="10" Background="#0E1116" BorderBrush="#1B212A" BorderThickness="1" Padding="4,3">
+                                <Grid>
+                                    <ListBox x:Name="LogList" Style="{StaticResource LogList}" Height="190" SelectionMode="Single"
+                                             ItemsSource="{Binding Log}">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="6,6,6,6">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Grid.Column="0" Width="24" Height="24" CornerRadius="7" Background="{Binding SoftBrush}" VerticalAlignment="Top">
+                                                        <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource IconFont}" FontSize="12"
+                                                                   Foreground="{Binding AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Time}" FontSize="10" Foreground="{StaticResource Text3}"
+                                                               VerticalAlignment="Top" Margin="0,5,8,0"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding Message}" FontSize="11.5" Foreground="{Binding TextBrush}"
+                                                               TextWrapping="Wrap" VerticalAlignment="Center" LineHeight="18" TextAlignment="Right"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <TextBlock Text="لا توجد عمليات بعد" FontSize="11.5" Foreground="{StaticResource Text3}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Log.Count}" Value="0">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

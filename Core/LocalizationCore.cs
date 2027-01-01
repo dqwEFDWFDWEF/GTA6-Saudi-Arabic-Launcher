@@ -18,6 +18,23 @@ public sealed class Settings
     public bool SubtitlesOnly { get; set; } = false;
     public string GithubRepoUrl { get; set; } = UpdateService.DefaultRepoUrl;
     public string GithubToken { get; set; } = "";
+
+    // Window bounds (0 / null means "use defaults and center").
+    public double WindowWidth { get; set; }
+    public double WindowHeight { get; set; }
+    public double? WindowLeft { get; set; }
+    public double? WindowTop { get; set; }
+    public bool WindowMaximized { get; set; }
+}
+
+/// <summary>Single shared settings instance for the whole process (window bounds + localization + update).</summary>
+public static class SettingsStore
+{
+    private static Settings? _current;
+
+    public static Settings Current => _current ??= LocalizationCore.LoadSettings();
+
+    public static void Reload() => _current = LocalizationCore.LoadSettings();
 }
 
 public readonly record struct FontOption(string Key, string Label, string File);
@@ -83,6 +100,11 @@ public static class LocalizationCore
                     cfg.GithubToken = string.IsNullOrWhiteSpace(s.GithubToken)
                         ? UpdateService.DefaultToken
                         : s.GithubToken.Trim();
+                    cfg.WindowWidth = s.WindowWidth;
+                    cfg.WindowHeight = s.WindowHeight;
+                    cfg.WindowLeft = s.WindowLeft;
+                    cfg.WindowTop = s.WindowTop;
+                    cfg.WindowMaximized = s.WindowMaximized;
                 }
             }
         }
@@ -93,7 +115,11 @@ public static class LocalizationCore
     public static void SaveSettings(Settings cfg)
     {
         Directory.CreateDirectory(SettingsDir);
-        File.WriteAllText(SettingsPath, JsonSerializer.Serialize(cfg, new JsonSerializerOptions { WriteIndented = true }));
+        string json = JsonSerializer.Serialize(cfg, new JsonSerializerOptions { WriteIndented = true });
+        // Write to a sibling temp file then swap, so a crash or killed process never leaves a half-written settings.json.
+        string tmp = SettingsPath + ".tmp";
+        File.WriteAllText(tmp, json);
+        File.Move(tmp, SettingsPath, overwrite: true);
     }
 
     /// <summary>Fills empty GameDir / VodkaDir from known locations. Returns which ones were found.</summary>
