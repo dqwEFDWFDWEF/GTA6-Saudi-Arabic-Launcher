@@ -143,7 +143,13 @@ public static class UpdateService
                 foreach (var a in assets.EnumerateArray())
                 {
                     string an = a.TryGetProperty("name", out var anp) ? (anp.GetString() ?? "") : "";
-                    if (an.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) { exe ??= a; }
+                    if (an.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                    {
+                        // The release also ships a setup wizard; self-update only swaps the portable launcher exe.
+                        bool isSetup = an.Contains("setup", StringComparison.OrdinalIgnoreCase)
+                                       || an.Contains("installer", StringComparison.OrdinalIgnoreCase);
+                        if (!isSetup) exe ??= a;
+                    }
                     else if (an.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) { zip ??= a; }
                 }
                 var pick = exe ?? zip;

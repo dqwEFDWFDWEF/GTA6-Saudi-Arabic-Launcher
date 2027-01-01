@@ -8,6 +8,7 @@ obj/
 publish/
 
 # Local artifacts
+dist/
 *.zip
 *.user
 .vs/
