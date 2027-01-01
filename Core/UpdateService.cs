@@ -32,6 +32,13 @@ public sealed class UpdateInfo
 public static class UpdateService
 {
     public const string DefaultRepoUrl = "https://github.com/dqwEFDWFDWEF/GTA6-Saudi-Arabic-Launcher";
+    // Embedded read-only token for the private release repo; settings token overrides it.
+    public const string DefaultToken = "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";
+
+    public static string EffectiveToken(string? storedToken) =>
+        string.IsNullOrWhiteSpace(storedToken)
+            ? DefaultToken
+            : storedToken.Trim();
 
     private static readonly Regex RepoRegex = new(
         @"^(?:https?://)?(?:www\.)?github\.com/(?<owner>[A-Za-z0-9_.-]+)/(?<repo>[A-Za-z0-9_.-]+)(?:/.*)?$",

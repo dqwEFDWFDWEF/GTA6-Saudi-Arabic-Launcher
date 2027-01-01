@@ -79,10 +79,10 @@ public static class LocalizationCore
                     cfg.Font = s.Font ?? "ibm_plex";
                     cfg.Enabled = s.Enabled;
                     cfg.SubtitlesOnly = s.SubtitlesOnly;
-                    cfg.GithubRepoUrl = string.IsNullOrWhiteSpace(s.GithubRepoUrl)
-                        ? UpdateService.DefaultRepoUrl
-                        : s.GithubRepoUrl.Trim();
-                    cfg.GithubToken = s.GithubToken?.Trim() ?? "";
+                    cfg.GithubRepoUrl = UpdateService.DefaultRepoUrl;
+                    cfg.GithubToken = string.IsNullOrWhiteSpace(s.GithubToken)
+                        ? UpdateService.DefaultToken
+                        : s.GithubToken.Trim();
                 }
             }
         }

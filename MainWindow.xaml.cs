@@ -64,8 +64,6 @@ public partial class MainWindow : Window
         SubsToggle.IsChecked = _cfg.SubtitlesOnly;
         GameBox.Text = _cfg.GameDir;
         VodkaBox.Text = _cfg.VodkaDir;
-        GithubUrlBox.Text = _cfg.GithubRepoUrl;
-        GithubTokenBox.Password = _cfg.GithubToken;
         UpdateVersionText.Text = $"الإصدار الحالي: {UpdateService.CurrentVersionLabel}";
 
         _pendingExpandPaths = !gameFound || !vodkaFound ||
@@ -97,11 +95,11 @@ public partial class MainWindow : Window
 
     private async Task AutoCheckUpdateAsync()
     {
-        string url = _cfg.GithubRepoUrl;
-        if (_busy || !UpdateService.TryParseRepo(url, out string owner, out string repo)) return;
+        if (_busy || !UpdateService.TryParseRepo(UpdateService.DefaultRepoUrl, out _, out _)) return;
         try
         {
-            var info = await UpdateService.CheckForUpdateAsync(url, UpdateService.CurrentVersion, _cfg.GithubToken);
+            var info = await UpdateService.CheckForUpdateAsync(
+                UpdateService.DefaultRepoUrl, UpdateService.CurrentVersion, UpdateService.EffectiveToken(_cfg.GithubToken));
             if (info.Failed || _busy) return;
             if (!info.Available)
             {
@@ -118,7 +116,7 @@ public partial class MainWindow : Window
             }
             UpdateStatusText.Foreground = Res("GoldBright");
             UpdateStatusText.Text = $"يوجد إصدار جديد: {info.Tag} — اضغط «التحقق من التحديث» للتنزيل والتثبيت.";
-            AddLog(LogKind.Info, $"فحص تلقائي من {owner}/{repo}: يوجد إصدار جديد {info.Tag}.");
+            AddLog(LogKind.Info, $"فحص تلقائي: يوجد إصدار جديد {info.Tag}.");
             ShowToast($"يوجد تحديث جديد: {info.Tag}", ToastKind.Info);
         }
         catch
@@ -179,8 +177,6 @@ public partial class MainWindow : Window
             _cfg.Font = SelectedFontKey();
             _cfg.Enabled = EnabledToggle.IsChecked == true;
             _cfg.SubtitlesOnly = SubsToggle.IsChecked == true;
-            _cfg.GithubRepoUrl = GithubUrlBox.Text.Trim();
-            _cfg.GithubToken = GithubTokenBox.Password.Trim();
             LocalizationCore.SaveSettings(_cfg);
         }
         catch (Exception e)
@@ -219,59 +215,26 @@ public partial class MainWindow : Window
         FontPreviewText.FontWeight = key is "tajawal_comfort" or "cairo_comfort" ? FontWeights.Bold : FontWeights.SemiBold;
     }
 
-    private void GithubUrlBox_LostFocus(object sender, RoutedEventArgs e)
-    {
-        if (_initializing) return;
-        SaveSettings();
-    }
-
-    private void GithubUrlBox_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key != Key.Enter) return;
-        SaveSettings();
-        Keyboard.ClearFocus();
-        e.Handled = true;
-    }
-
-    private void GithubTokenBox_PasswordChanged(object sender, RoutedEventArgs e)
-    {
-        if (_initializing) return;
-        SaveSettings();
-    }
-
-    private void GithubTokenBox_LostFocus(object sender, RoutedEventArgs e)
-    {
-        if (_initializing) return;
-        SaveSettings();
-    }
-
-    private void GithubTokenBox_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key != Key.Enter) return;
-        SaveSettings();
-        Keyboard.ClearFocus();
-        e.Handled = true;
-    }
-
     private async void CheckUpdateBtn_Click(object sender, RoutedEventArgs e)
     {
         if (_busy) return;
         SaveSettings();
-        string url = _cfg.GithubRepoUrl;
-        if (!UpdateService.TryParseRepo(url, out string owner, out string repo))
+        string url = UpdateService.DefaultRepoUrl;
+        if (!UpdateService.TryParseRepo(url, out _, out _))
         {
             UpdateStatusText.Foreground = Res("Danger");
-            UpdateStatusText.Text = "رابط GitHub غير صالح — استخدم شكل https://github.com/owner/repo";
-            ShowToast("رابط GitHub غير صالح", ToastKind.Warn);
+            UpdateStatusText.Text = "رابط التحديث غير صالح.";
+            ShowToast("رابط التحديث غير صالح", ToastKind.Warn);
             return;
         }
 
         UpdateStatusText.Foreground = Res("Text2");
-        UpdateStatusText.Text = $"جارٍ التحقق من {owner}/{repo} ...";
+        UpdateStatusText.Text = "جارٍ التحقق من التحديث ...";
         SetBusy(true, "جارٍ التحقق من التحديث...");
         try
         {
-            var info = await Task.Run(() => UpdateService.CheckForUpdateAsync(url, UpdateService.CurrentVersion, _cfg.GithubToken));
+            string token = UpdateService.EffectiveToken(_cfg.GithubToken);
+            var info = await Task.Run(() => UpdateService.CheckForUpdateAsync(url, UpdateService.CurrentVersion, token));
             if (info.Failed)
             {
                 UpdateStatusText.Foreground = Res("Danger");
@@ -305,7 +268,7 @@ public partial class MainWindow : Window
             {
                 UpdateStatusText.Text = $"جارٍ تنزيل التحديث {info.Tag}: {p * 100:F0}٪";
             });
-            string downloaded = await Task.Run(() => UpdateService.DownloadUpdateAsync(info, _cfg.GithubToken, progress));
+            string downloaded = await Task.Run(() => UpdateService.DownloadUpdateAsync(info, UpdateService.EffectiveToken(_cfg.GithubToken), progress));
             string newExe = UpdateService.ResolveExecutable(downloaded);
             UpdateStatusText.Text = $"تم تنزيل {info.Tag} — جارٍ إعادة التشغيل وتثبيت التحديث...";
             AddLog(LogKind.Success, $"تم تنزيل التحديث {info.Tag}. سيُعاد تشغيل البرنامج بعد الإغلاق.");
