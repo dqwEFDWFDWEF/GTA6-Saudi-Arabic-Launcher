@@ -32,13 +32,18 @@ public sealed class UpdateInfo
 public static class UpdateService
 {
     public const string DefaultRepoUrl = "https://github.com/dqwEFDWFDWEF/GTA6-Saudi-Arabic-Launcher";
-    // Embedded read-only token for the private release repo; settings token overrides it.
-    public const string DefaultToken = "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";
+    // The repo is public: no token is needed to read releases. Older builds embedded a
+    // token that GitHub revoked when the repo went public; never send it (or a stored
+    // copy of it) because an invalid Authorization header turns public reads into 401.
+    public const string RevokedLegacyToken = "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";
 
-    public static string EffectiveToken(string? storedToken) =>
-        string.IsNullOrWhiteSpace(storedToken)
-            ? DefaultToken
-            : storedToken.Trim();
+    public static string EffectiveToken(string? storedToken)
+    {
+        string t = (storedToken ?? "").Trim();
+        if (t.Length == 0 || string.Equals(t, RevokedLegacyToken, StringComparison.Ordinal))
+            return "";
+        return t;
+    }
 
     private static readonly Regex RepoRegex = new(
         @"^(?:https?://)?(?:www\.)?github\.com/(?<owner>[A-Za-z0-9_.-]+)/(?<repo>[A-Za-z0-9_.-]+)(?:/.*)?$",
@@ -112,20 +117,34 @@ public static class UpdateService
 
         try
         {
-            using var http = MakeClient(token);
+            string effective = EffectiveToken(token);
+            using var http = MakeClient(effective);
             string api = $"https://api.github.com/repos/{owner}/{repo}/releases/latest";
             using var resp = await http.GetAsync(api, ct).ConfigureAwait(false);
-            if (resp.StatusCode == System.Net.HttpStatusCode.NotFound)
+            string? body = null;
+            if ((resp.StatusCode == System.Net.HttpStatusCode.Unauthorized
+                 || resp.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                && effective.Length > 0)
             {
-                string hint = string.IsNullOrWhiteSpace(token)
+                // A stale token must not break update checks on a public repo.
+                using var anon = MakeClient(null);
+                using var retry = await anon.GetAsync(api, ct).ConfigureAwait(false);
+                if (!retry.IsSuccessStatusCode)
+                    return new UpdateInfo { Current = current, Error = $"GitHub رجع خطأ {(int)retry.StatusCode}." };
+                body = await retry.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+            }
+            else if (resp.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {
+                string hint = effective.Length == 0
                     ? " إذا كان المستودع خاصاً أضف توكن GitHub."
                     : " تأكد أن التوكن يملك صلاحية قراءة المستودع.";
                 return new UpdateInfo { Current = current, Error = $"ما لقيت أي إصدار منشور في {owner}/{repo}.{hint}" };
             }
-            if (!resp.IsSuccessStatusCode)
+            else if (!resp.IsSuccessStatusCode)
+            {
                 return new UpdateInfo { Current = current, Error = $"GitHub رجع خطأ {(int)resp.StatusCode}." };
-
-            string body = await resp.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+            }
+            body ??= await resp.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
             using var doc = JsonDocument.Parse(body);
             var root = doc.RootElement;
             string tag = root.TryGetProperty("tag_name", out var t) ? (t.GetString() ?? "") : "";
@@ -242,21 +261,50 @@ public static class UpdateService
         if (string.IsNullOrWhiteSpace(fileName)) fileName = "update.bin";
         string dest = Path.Combine(dir, fileName);
 
-        using (var http = MakeClient(token))
+        string effective = EffectiveToken(token);
+        using (var http = MakeClient(effective))
         using (var resp = await http.GetAsync(info.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
         {
-            resp.EnsureSuccessStatusCode();
-            long total = resp.Content.Headers.ContentLength ?? info.SizeBytes;
-            await using var src = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
-            await using var fs = new FileStream(dest, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16, useAsync: true);
-            byte[] buf = new byte[1 << 16];
-            long read = 0;
-            int n;
-            while ((n = await src.ReadAsync(buf.AsMemory(0, buf.Length), ct).ConfigureAwait(false)) > 0)
+            HttpResponseMessage finalResp = resp;
+            HttpResponseMessage? anonResp = null;
+            try
             {
-                await fs.WriteAsync(buf.AsMemory(0, n), ct).ConfigureAwait(false);
-                read += n;
-                if (total > 0) progress?.Report(Math.Clamp(read / (double)total, 0, 1));
+                if ((resp.StatusCode == System.Net.HttpStatusCode.Unauthorized
+                     || resp.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                    && effective.Length > 0)
+                {
+                    // Public release assets download fine anonymously; a stale token must not block it.
+                    var anon = MakeClient(null);
+                    anonResp = await anon.GetAsync(info.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+                    finalResp = anonResp;
+                    if (!anonResp.IsSuccessStatusCode)
+                    {
+                        anon.Dispose();
+                        anonResp.Dispose();
+                        anonResp = null;
+                        resp.EnsureSuccessStatusCode();
+                    }
+                }
+                else if (!resp.IsSuccessStatusCode)
+                {
+                    resp.EnsureSuccessStatusCode();
+                }
+                long total = finalResp.Content.Headers.ContentLength ?? info.SizeBytes;
+                await using var src = await finalResp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+                await using var fs = new FileStream(dest, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16, useAsync: true);
+                byte[] buf = new byte[1 << 16];
+                long read = 0;
+                int n;
+                while ((n = await src.ReadAsync(buf.AsMemory(0, buf.Length), ct).ConfigureAwait(false)) > 0)
+                {
+                    await fs.WriteAsync(buf.AsMemory(0, n), ct).ConfigureAwait(false);
+                    read += n;
+                    if (total > 0) progress?.Report(Math.Clamp(read / (double)total, 0, 1));
+                }
+            }
+            finally
+            {
+                anonResp?.Dispose();
             }
         }
 
