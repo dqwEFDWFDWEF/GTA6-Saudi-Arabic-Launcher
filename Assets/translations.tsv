@@ -1,0 +1,1082 @@
+# Saudi Arabic localization for GTA VI (Xbox 1.0.2.1)
+# Format: English source text <TAB> Saudi Arabic translation
+# The generator resolves each English source to its in-game joaat hash from en-US.tsv.
+# Preserve ~TAG~ tokens and ~n~ line breaks exactly as in the source.
+
+# ===== Main / Pause Menu & Settings =====
+MAIN MENU	القائمة الرئيسية
+Pause Menu	قائمة الإيقاف
+Settings	الإعدادات
+Options	الخيارات
+Game	اللعبة
+Controls	التحكم
+Audio	الصوت
+Video	الفيديو
+Display	العرض
+Language	اللغة
+Subtitles	الترجمة
+Accessibility	إمكانية الوصول
+Notifications	الإشعارات
+Camera	الكاميرا
+HUD	واجهة اللعب
+Save	حفظ
+Save Game	حفظ اللعبة
+Saving	جاري الحفظ...
+Load Game	تحميل اللعبة
+New Game	لعبة جديدة
+New Game (Reset Progress)	لعبة جديدة (مسح التقدم)
+Start	ابدأ
+Continue	تكملة
+Quit	خروج
+Exit	خروج
+Exit Game	الخروج من اللعبة
+Back	رجوع
+Cancel	إلغاء
+Confirm	تأكيد
+Accept	موافق
+Decline	رفض
+Apply	تطبيق
+Reset	إعادة ضبط
+Yes	نعم
+No	لا
+On	مفعّل
+Off	مطفّى
+Select	اختر
+Close	إغلاق
+Open	فتح
+Next	التالي
+Previous	السابق
+Play	العب
+Replay	إعادة التشغيل
+Skip	تخطّي
+Help	مساعدة
+Search	بحث
+Delete	حذف
+Send	إرسال
+Reply	رد
+Call	اتصال
+Unlock	فتح القفل
+Locked	مقفل
+Completed	مكتمل
+Failed	فشل
+Restart	إعادة البدء
+Retry	حاول مرة ثانية
+Try Again	حاول مرة ثانية
+Back to Title	العودة للقائمة الرئيسية
+Restart Level	إعادة المستوى
+Sound	الصوت
+Music	الموسيقى
+Radio	الراديو
+Effects	المؤثرات
+Dialogue	الحوار
+SFX	المؤثرات الصوتية
+Volume	مستوى الصوت
+Brightness	السطوع
+Contrast	التباين
+Quality	الجودة
+Shadows	الظلال
+Field of View	مدى الرؤية
+Weather	الطقس
+Story	القصة
+Character	الشخصية
+Characters	الشخصيات
+Stats	الإحصائيات
+Storage	التخزين
+Profile	الملف الشخصي
+Account	الحساب
+Credits	الحقوق
+Easy	سهل
+Normal	عادي
+Hard	صعب
+Friends	الأصدقاء
+Players	اللاعبون
+Invite	دعوة
+Join	انضمام
+Host	استضافة
+Solo	فردي
+Collectibles	المقتنيات
+Map	الخريطة
+Checkpoint	نقطة التفتيش
+Destination	الوجهة
+Distance	المسافة
+Speed	السرعة
+Time	الوقت
+Health	الصحة
+Armor	الدرع
+Stamina	الطاقة
+Wanted	المطلوبية
+Cash	فلوس
+Money	فلوس
+Bank	البنك
+Fuel	الوقود
+Damage	الضرر
+Repair	إصلاح
+Customize	تخصيص
+Upgrade	ترقية
+Paint	طلاء
+Shop	المتجر
+Store	المتجر
+Buy	شراء
+Sell	بيع
+Owned	مملوك
+Equip	تجهيز
+Unequip	إزالة التجهيز
+Weapons	الأسلحة
+Vehicle	المركبة
+Vehicles	المركبات
+Car	سيارة
+Bike	دراجة نارية
+Police	الشرطة
+Police Vehicle	مركبة شرطة
+Police Helicopter	مروحية شرطة
+SWAT Vehicle	مركبة_SWAT
+Ambulance	إسعاف
+Taxi	تاكسي
+Bus	باص
+Boat	قارب
+Helicopter	مروحية
+Plane	طائرة
+My Vehicle	سيارتي
+Player Vehicle	مركبة اللاعب
+Suggested Vehicle	المركبة المقترحة
+Select vehicle	اختر مركبة
+Steal a vehicle	اسرق سيارة
+Get in a car	اركب سيارة
+Find another vehicle	دوّر على سيارة ثانية
+Get out of the vehicle	انزل من السيارة
+Busted	قبضوا عليك
+Wasted	انقتلت
+Saved	تم الحفظ
+Are you sure?	متأكد؟
+Objective	الهدف
+Objectives	الأهداف
+NEXT DAY	اليوم التالي
+GET READY!	استعد!
+Leave	غادر
+Leave the area	اخرج من المنطقة
+Return to the swamp	ارجع للمستنقع
+Take cover	احتمِ
+Get into cover	ادخل في مكان تحتمي فيه
+Hold off the cops	اصمد قدّام الشرطة
+Defend the bus	احمِ الباص
+Stay inside the bus	ابقَ داخل الباص
+Stay inside the bank	ابقَ داخل البنك
+Detonate	فجّر
+Detonate the C4	فجّر الـC4
+Detonate the explosives	فجّر المتفجرات
+Insert Flash Drive	ركّب فلاش الدrive
+Pick Up	التقط
+Drop	ألقِ
+Throw Back	أرجعه
+Pull Back	اسحب للوراء
+Change Camera	بدّل الكاميرا
+Previous Camera	الكاميرا السابقة
+Next Camera	الكاميرا التالية
+Reset Zoom	إعادة ضبط التكبير
+Change Pose	بدّل الوضعية
+Equip Mask	البس القناع
+Switch to Jason	بدّل إلى جايسون
+Switch to Lucia	بدّل إلى لوسيا
+Call Lucia	اتصل بلوسيا
+Call Jason	اتصل بجايسون
+Ask for Help	اطلب المساعدة
+Read Nate's text messages	اقرأ رسائل نيت
+Put away Nate's phone	أخفِ جوال نيت
+Wait for the countdown	انتظر العدّ التنازلي
+Wait for Opponents	انتظر اللاعبين
+Start Challenge	ابدأ التحدي
+Quit Attempt	ألغِ المحاولة
+Restart Attempt	أعد المحاولة
+Restart Lap	أعد اللفة
+Quit Race	انسحب من السباق
+Restart Race	أعد السباق
+Next Race	السباق التالي
+Race Time	وقت السباق
+Best Time	أفضل وقت
+Previous Time	الوقت السابق
+Previous Score	النتيجة السابقة
+Time bonus	مكافأة وقت
+Time Trial	تجربة الوقت
+No Medal	بدون ميدالية
+BRONZE MEDAL	ميدالية برونزية
+SILVER MEDAL	ميدالية فضية
+GOLD MEDAL	ميدالية ذهبية
+Challenge	تحدّي
+Challenge Aborted	أُلغي التحدي
+DISQUALIFIED	مستبعد
+OUT OF BOUNDS	خارج الحدود
+Ball is Out of Bounds	الكرة برا الحدود
+Ball is in Water	الكرة في الماء
+Start Line	خط البداية
+Make another attempt or leave the track	حاول مرة ثانية أو اترك المضمار
+Beat the challenge score	اكسر رقم التحدي
+Beat the track time	اكسر وقت المضمار
+Finish before you time out	أنهِ قبل ما يخلص الوقت
+You must rent a vehicle to participate.	لازم تستأجر مركبة عشان تشارك
+Get on a bike to attempt the challenge	اركب دراجة عشان تجرب التحدي
+Get on a BMX to attempt the challenge	اركب بي إم إكس عشان تجرب التحدي
+Get on a bicycle to attempt the challenge	اركب دراجة عشان تجرب التحدي
+Find a motorbike to attempt the challenge.	دوّر على دراجة نارية عشان تجرب التحدي
+All holes have been completed.	خلصت كل الحفر
+No more strokes	ما بقي ضربات
+Change Bet	بدّل الرهان
+Play Pool	العب بلياردو
+Open Table	افتح الطاولة
+Drop Cue	أسقط العصا
+Call For Ball	نادِ على الكرة
+8-Ball Off Table	كرة الثمانية طلعت برا الطاولة
+Solid Off Table	الكرة الملوّنة طلعت برا الطاولة
+Stripe Off Table	الكرة المخطّطة طلعت برا الطاولة
+Cue Ball Off Table	كرة البيضاء طلعت برا الطاولة
+No Balls Hit	ما ضربت أي كرة
+On a Streak	على سلسلة انتصارات
+Air Time	وقت الطيران
+Drift!	انجرّف!
+Wipeout!	انقلبت!
+Road Kill!	دهست!
+Flip!!!	انقلب!!!
+Air!	طرة!
+Health Full	الصحة ممتلئة
+Stamina Full	الطاقة ممتلئة
+TIME'S UP	خلص الوقت
+TOTAL TIME:	الوقت الإجمالي:
+TIME BONUS:	mكافأة الوقت:
+BEST WEAPON:	أفضل سلاح:
+Swapping Weapon!	بدّلت السلاح!
+Reload!	عبّي!
+
+# ===== HUD Prompts & Tutorial Tips (tokens ~INPUT_*~ / ~n~ / ~o~ / ~b~ / ~s~ preserved) =====
+Hold ~INPUT_FRONTEND_CANCEL~ to quit the challenge.	استمرّ ضاغط ~INPUT_FRONTEND_CANCEL~ عشان تطلع من التحدي.
+Hold ~INPUT_RACE_RESPAWN~ to reposition your vehicle.	استمرّ ضاغط ~INPUT_RACE_RESPAWN~ عشان ترجّع سيارتك للمكان.
+Hold ~INPUT_RACE_QUIT~ to forfeit the race.	استمرّ ضاغط ~INPUT_RACE_QUIT~ عشان تنسحب من السباق.
+Press ~INPUT_AIM|PromptId=CTX_AIM,Gutter~ to grip the putter	اضغط ~INPUT_AIM|PromptId=CTX_AIM,Gutter~ عشان تمسك المضرب
+Release ~INPUT_ATTACK|PromptId=CTX_SWING,Gutter~ to hit the ball	أفلت ~INPUT_ATTACK|PromptId=CTX_SWING,Gutter~ عشان تضرب الكرة
+Use ~INPUT_MOVE_UP_ONLY~ to hit the ball	استخدم ~INPUT_MOVE_UP_ONLY~ عشان تضرب الكرة
+~INPUT_MINIGAME_ARCADE_HUNTER_WEAPON_NEXT~~n~Switch Weapon	~INPUT_MINIGAME_ARCADE_HUNTER_WEAPON_NEXT~~n~بدّل السلاح
+~INPUT_CONTEXT_LT~~n~Reload	~INPUT_CONTEXT_LT~~n~عبّي السلاح
+~INPUT_MINIGAME_ARCADE_PAUSE~~n~Pause Arcade Game	~INPUT_MINIGAME_ARCADE_PAUSE~~n~أوقف لعبة الأركيد
+~INPUT_CONTEXT_RT~~n~Shoot	~INPUT_CONTEXT_RT~~n~اضرب
+Use Med Kit~n~~INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT~	استعمل حقيبة الإسعاف~n~~INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT~
+~INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT~~n~Use Med Kit	~INPUT_MINIGAME_ARCADE_SURVIVOR_MEDKIT~~n~استعمل حقيبة الإسعاف
+Sprint~n~~INPUT_MINIGAME_ARCADE_SURVIVOR_SPRINT~	اركض~n~~INPUT_MINIGAME_ARCADE_SURVIVOR_SPRINT~
+~INPUT_MINIGAME_ARCADE_PAUSE~~n~Pause Console Game	~INPUT_MINIGAME_ARCADE_PAUSE~~n~أوقف لعبة الكونسول
+Interact~n~~INPUT_CONTEXT_A~	تفاعل~n~~INPUT_CONTEXT_A~
+Cancel Interact~n~~INPUT_CONTEXT_B~	ألغي التفاعل~n~~INPUT_CONTEXT_B~
+Reset (while in panel puzzle)~n~~INPUT_CONTEXT_Y~	إعادة ضبط (داخل لغز الألواح)~n~~INPUT_CONTEXT_Y~
+Back out (while inspecting)~n~~INPUT_CONTEXT_B~	ارجع (أثناء الفحص)~n~~INPUT_CONTEXT_B~
+Select / Inspect~n~~INPUT_CONTEXT_A~	اختر / افحص~n~~INPUT_CONTEXT_A~
+~INPUT_MINIGAME_ARCADE_TWINSHOOTER_POWER~~n~Chrono Power	~INPUT_MINIGAME_ARCADE_TWINSHOOTER_POWER~~n~قوة الزمن
+~INPUT_MINIGAME_ARCADE_TWINSHOOTER_RELOAD~~n~Reload	~INPUT_MINIGAME_ARCADE_TWINSHOOTER_RELOAD~~n~عبّي السلاح
+Switch Weapon~n~~INPUT_MINIGAME_ARCADE_TWINSHOOTER_WEAPON_NEXT~	بدّل السلاح~n~~INPUT_MINIGAME_ARCADE_TWINSHOOTER_WEAPON_NEXT~
+Chronos Power~n~~INPUT_MINIGAME_ARCADE_TWINSHOOTER_POWER~	قوة الزمن~n~~INPUT_MINIGAME_ARCADE_TWINSHOOTER_POWER~
+~INPUT_MINIGAME_ARCADE_TWINSHOOTER_WEAPON_NEXT~~n~Switch Weapon	~INPUT_MINIGAME_ARCADE_TWINSHOOTER_WEAPON_NEXT~~n~بدّل السلاح
+~INPUT_ATTACK~~n~Shoot	~INPUT_ATTACK~~n~اضرب
+Reload~n~~INPUT_MINIGAME_ARCADE_TWINSHOOTER_RELOAD~	عبّي السلاح~n~~INPUT_MINIGAME_ARCADE_TWINSHOOTER_RELOAD~
+Shoot~n~~INPUT_ATTACK~	اضرب~n~~INPUT_ATTACK~
+~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to highlight items of interest.	~b~ركّز بـ ~INPUT_SPECIAL_ABILITY~~b~ عشان تظهر لك الأغراض المهمة.
+Press ~INPUT_ATTACK~ to hook on to the failsafe trigger.	اضغط ~INPUT_ATTACK~ عشان تعلّق في مفتاح الأمان.
+Hold ~INPUT_SCRIPT_RT~ to keep the failsafe in place.	استمرّ ضاغط ~INPUT_SCRIPT_RT~ عشان يبقى مفتاح الأمان ثابت.
+Press ~INPUT_CONTEXT_A~ to secure the failsafe.	اضغط ~INPUT_CONTEXT_A~ عشان تثبّت مفتاح الأمان.
+Press ~INPUT_DUCK~ to stay low and move quietly.	اضغط ~INPUT_DUCK~ عشان تنحني وتتحرّك بهدوء.
+Accelerate ~INPUT_VEH_ACCELERATE|UrgentPulse~ to pull out the safe	سرّع بـ ~INPUT_VEH_ACCELERATE|UrgentPulse~ عشان تطلع الخزنة
+Press ~INPUT_AIM~ to toggle aim	اضغط ~INPUT_AIM~ عشان تفتح أو تغلق التصويب
+Press ~INPUT_SPECIAL_ABILITY~ to focus	اضغط ~INPUT_SPECIAL_ABILITY~ عشان تركّز
+Hold ~INPUT_AIM~ to aim	استمرّ ضاغط ~INPUT_AIM~ عشان تصوّب
+Press ~INPUT_FOCUS_CAM~ to lock the camera onto the target vehicle	اضغط ~INPUT_FOCUS_CAM~ عشان تثبّت الكاميرا على المركبة المستهدفة
+Press ~INPUT_SPECIAL_ABILITY~ while aiming to slow time.	اضغط ~INPUT_SPECIAL_ABILITY~ وأنت تصوّب عشان يبطّئ الوقت.
+Approach a dancer and use ~INPUT_COVER~ to throw money	اقترب من راقصة واستعمل ~INPUT_COVER~ عشان ترمي فلوس
+Hold ~INPUT_INTERACT_LOCKON~ to talk to anyone near you.	استمرّ ضاغط ~INPUT_INTERACT_LOCKON~ عشان تتكلّم مع أي أحد جنبك.
+Hold ~INPUT_WEAPON_SPECIAL_THREE~ to toggle the night vision goggles.	استمرّ ضاغط ~INPUT_WEAPON_SPECIAL_THREE~ عشان تلبس أو تنزع نظّارة الرؤية الليلية.
+You can use ~INPUT_MOVE_LR~ to move while on the net.	تقدر تستخدم ~INPUT_MOVE_LR~ عشان تتحرّك وأنت على الشبكة.
+Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to breathe in deeply	استمرّ ضاغط ~INPUT_SCRIPT_LT~ و ~INPUT_SCRIPT_RT~ عشان تاخذ نفس عميق
+Press ~INPUT_SCRIPT_RT~ or ~INPUT_SCRIPT_LT~ again to breathe out	اضغط ~INPUT_SCRIPT_RT~ أو ~INPUT_SCRIPT_LT~ مرة ثانية عشان تطلع النفس
+Release ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to breathe out	أفلت ~INPUT_SCRIPT_LT~ و ~INPUT_SCRIPT_RT~ عشان تطلع النفس
+Press ~INPUT_SCRIPT_RT~ or ~INPUT_SCRIPT_LT~ to let go of the thought	اضغط ~INPUT_SCRIPT_RT~ أو ~INPUT_SCRIPT_LT~ عشان تسيطر على الفكرة
+Use ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to let go of the thought	استعمل ~INPUT_SCRIPT_LT~ و ~INPUT_SCRIPT_RT~ عشان تسيطر على الفكرة
+Press ~INPUT_VEH_HORN~ to honk the horn	اضغط ~INPUT_VEH_HORN~ عشان تطلع البوري
+Hold ~INPUT_SHOW_SWITCH_CHARACTER~ to ask ~1~ to pick you up.	استمرّ ضاغط ~INPUT_SHOW_SWITCH_CHARACTER~ عشان تطلب من ~1~ يوصل وياخذك.
+Focus ~INPUT_SPECIAL_ABILITY~ to look for Donnie's belongings.	ركّز بـ ~INPUT_SPECIAL_ABILITY~ عشان تدوّر على غراض دوني.
+Press ~INPUT_GAME_MENU_ACCEPT~ to wear the baseball cap	اضغط ~INPUT_GAME_MENU_ACCEPT~ عشان تلبس الكاب
+Press ~INPUT_GAME_MENU_ACCEPT~ to wear the sunglasses	اضغط ~INPUT_GAME_MENU_ACCEPT~ عشان تلبس النظّارة الشمسية
+Press ~INPUT_SELECT_NEXT_WHEEL~ to go to your items	اضغط ~INPUT_SELECT_NEXT_WHEEL~ عشان تروح لغراضك
+Press ~INPUT_REVEAL_HUD~ at any time to show your current objective.	اضغط ~INPUT_REVEAL_HUD~ بأي وقت عشان يظهر لك هدفك الحالي.
+Hold ~INPUT_AIM~ to aim.~n~Hold ~INPUT_ATTACK~ to begin washing.	استمرّ ضاغط ~INPUT_AIM~ عشان تصوّب.~n~استمرّ ضاغط ~INPUT_ATTACK~ عشان تبدأ تغسّل.
+Press ~INPUT_AIM~ to aim.~n~Hold ~INPUT_ATTACK~ to begin washing.	اضغط ~INPUT_AIM~ عشان تصوّب.~n~استمرّ ضاغط ~INPUT_ATTACK~ عشان تبدأ تغسّل.
+Press ~INPUT_JUMP~ at the right moment to slide on the hood of a car.	اضغط ~INPUT_JUMP~ باللحظة المناسبة عشان تنزلق على غطاء محرّك سيارة.
+Use ~INPUT_PHONE~ to open the phone and call Brian.	استعمل ~INPUT_PHONE~ عشان تفتح الجوال وتتصل ببراين.
+~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to find important objects.	~b~ركّز بـ ~INPUT_SPECIAL_ABILITY~~b~ عشان تلاقي الأغراض المهمة.
+Hold ~INPUT_INTERACT_LOCKON|UrgentPulse~ to interact with ~o~Moses~s~	استمرّ ضاغط ~INPUT_INTERACT_LOCKON|UrgentPulse~ عشان تتفاعل مع ~o~موزس~s~
+Press ~INPUT_VEH_QUICK_ABILITY_TAP~ to lower the landing gear.	اضغط ~INPUT_VEH_QUICK_ABILITY_TAP~ عشان تنزّل عجلات الهبوط.
+Press ~INPUT_VEH_QUICK_ABILITY_TAP~ to raise the landing gear.	اضغط ~INPUT_VEH_QUICK_ABILITY_TAP~ عشان ترفع عجلات الهبوط.
+~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to find the alarms.	~b~ركّز بـ ~INPUT_SPECIAL_ABILITY~~b~ عشان تلاقي أجهزة الإنذار.
+Press ~INPUT_ATTACK~ to throw the junk into the ~o~dumpster~s~	اضغط ~INPUT_ATTACK~ عشان ترمي الزبال في ~o~الحاوية~s~
+Hold ~INPUT_CONTEXT_LT~ ~INPUT_CONTEXT_RT~ to pull the mattress	استمرّ ضاغط ~INPUT_CONTEXT_LT~ ~INPUT_CONTEXT_RT~ عشان تسحب المرتبة
+Hold ~INPUT_VEH_PLANE_ATTACK~ to release smoke.	استمرّ ضاغط ~INPUT_VEH_PLANE_ATTACK~ عشان تطلع دخان.
+Hold ~INPUT_PARACHUTE_SMOKE~ to deploy a smoke trail.	استمرّ ضاغط ~INPUT_PARACHUTE_SMOKE~ عشان تطلع مسار دخان.
+Press ~INPUT_AIM~ to scan for treasure ~o~near~s~ the wreck	اضغط ~INPUT_AIM~ عشان تفحص عن كنز ~o~جنب~s~ الحطام
+Hold ~INPUT_AIM~ to scan for treasure ~o~near~s~ the wreck	استمرّ ضاغط ~INPUT_AIM~ عشان تفحص عن كنز ~o~جنب~s~ الحطام
+Hold ~INPUT_VEH_PLANE_ATTACK~ to dust Kyle's crops.	استمرّ ضاغط ~INPUT_VEH_PLANE_ATTACK~ عشان ترشّ مزروعات كايل.
+Hold ~INPUT_VEH_PLANE_THROTTLE_UP~ to accelerate.	استمرّ ضاغط ~INPUT_VEH_PLANE_THROTTLE_UP~ عشان تسرّع.
+Hold ~INPUT_JUMP~ to charge your hop. Release to jump.	استمرّ ضاغط ~INPUT_JUMP~ عشان تشحن القفزة. أفلت عشان تقفز.
+Location Added to Map ~INPUT_VEH_HANDBRAKE~	أُضيف الموقع للخريطة ~INPUT_VEH_HANDBRAKE~
+Location Added to Map ~INPUT_MAP~	أُضيف الموقع للخريطة ~INPUT_MAP~
+Location Updated ~INPUT_MAP~	تحدّث الموقع ~INPUT_MAP~
+Location Added to Map ~INPUT_FRONTEND_DELETE~	أُضيف الموقع للخريطة ~INPUT_FRONTEND_DELETE~
+Hold ~INPUT_INTERACT_LOCKON|UrgentPulse~ to interact with ~o~Andrew~s~	استمرّ ضاغط ~INPUT_INTERACT_LOCKON|UrgentPulse~ عشان تتفاعل مع ~o~أندرو~s~
+Press ~INPUT_INTERACT_LOCKON_POS|UrgentPulse~ to talk	اضغط ~INPUT_INTERACT_LOCKON_POS|UrgentPulse~ عشان تتكلّم
+~b~Tip:~b~ Press ~INPUT_SPRINT~ to run. Repeatedly tap to sprint.	~b~نصيحة:~b~ اضغط ~INPUT_SPRINT~ عشان تجري. كرّر الضغط عشان تركض بسرعة.
+Repeatedly tap ~INPUT_MELEE_ATTACK~ to break free	كرّر الضغط على ~INPUT_MELEE_ATTACK~ عشان تتحرّر
+Press ~INPUT_AIM|PromptId=CTX_GRIP,Gutter~ to grip the reel	اضغط ~INPUT_AIM|PromptId=CTX_GRIP,Gutter~ عشان تمسك البكرة
+Select a drink and press ~INPUT_GAME_MENU_ACCEPT~ to buy	اختر مشروب واضغط ~INPUT_GAME_MENU_ACCEPT~ عشان تشتريه
+Hold ~INPUT_AIM|PromptId=CTX_PROLO_AIM~ to aim	استمرّ ضاغط ~INPUT_AIM|PromptId=CTX_PROLO_AIM~ عشان تصوّب
+~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to locate the boat.	~b~ركّز بـ ~INPUT_SPECIAL_ABILITY~~b~ عشان تلاقي القارب.
+Press ~INPUT_SELECT_NEXT_WHEEL|UrgentPulse~ to access your items	اضغط ~INPUT_SELECT_NEXT_WHEEL|UrgentPulse~ عشان توصل لغراضك
+Hold ~INPUT_ATTACK|PromptId=CTX_BACK,Gutter~ to pull the rod back	استمرّ ضاغط ~INPUT_ATTACK|PromptId=CTX_BACK,Gutter~ عشان تسحب السنارة للوراء
+~b~Tip:~b~ Press ~INPUT_REVEAL_HUD~ at any time to reveal the HUD.	~b~نصيحة:~b~ اضغط ~INPUT_REVEAL_HUD~ بأي وقت عشان يظهر لك شريط المعلومات.
+Hold ~INPUT_OPEN_WHEEL_MENU|UrgentPulse~ to open your loadout	استمرّ ضاغط ~INPUT_OPEN_WHEEL_MENU|UrgentPulse~ عشان تفتح عتادك
+Press ~INPUT_SELECT_NEXT_WHEEL|UrgentPulse~ to view your items	اضغط ~INPUT_SELECT_NEXT_WHEEL|UrgentPulse~ عشان تشوف غراضك
+Hold ~INPUT_VEH_BRAKE~ to reduce your speed	استمرّ ضاغط ~INPUT_VEH_BRAKE~ عشان تبطّئ سرعتك
+Use ~INPUT_MOVE_UP_ONLY~ to shoot	استخدم ~INPUT_MOVE_UP_ONLY~ عشان تطلق النار
+Press ~INPUT_JUMP~ to jump or climb.	اضغط ~INPUT_JUMP~ عشان تقفز أو تتسلّق.
+Release ~INPUT_ATTACK|PromptId=CTX_BACK,Gutter~ to cast out	أفلت ~INPUT_ATTACK|PromptId=CTX_BACK,Gutter~ عشان ترمي السنارة
+Hold ~INPUT_MAINTAIN_RADAR_MODE~ to change your camera.	استمرّ ضاغط ~INPUT_MAINTAIN_RADAR_MODE~ عشان تبدّل الكاميرا.
+Press ~INPUT_JUMP~ to climb or vault.	اضغط ~INPUT_JUMP~ عشان تتسلّق أو تقفز فوق الحاجز.
+Aim using ~INPUT_AIM~	صوّب باستخدام ~INPUT_AIM~
+Press ~INPUT_OPEN_WHEEL_MENU~ to close your loadout	اضغط ~INPUT_OPEN_WHEEL_MENU~ عشان تقفل عتادك
+~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to locate the package.	~b~ركّز بـ ~INPUT_SPECIAL_ABILITY~~b~ عشان تلاقي الطرد.
+Use ~INPUT_GAME_MENU_TAB_RIGHT~ to select Contacts	استعمل ~INPUT_GAME_MENU_TAB_RIGHT~ عشان تختار جهات الاتصال
+Press ~INPUT_MAP_MENU_RIGHT~ to open the index	اضغط ~INPUT_MAP_MENU_RIGHT~ عشان تفتح الفهرس
+Press ~INPUT_PHONE|UrgentPulse~ to use your phone	اضغط ~INPUT_PHONE|UrgentPulse~ عشان تستخدم جوالك
+Press ~INPUT_FOCUS_CAM~ to lock the camera onto the target.	اضغط ~INPUT_FOCUS_CAM~ عشان تثبّت الكاميرا على الهدف.
+Hold ~INPUT_SHOW_SWITCH_CHARACTER~ to interact with your partner.	استمرّ ضاغط ~INPUT_SHOW_SWITCH_CHARACTER~ عشان تتفاعل مع شريكك.
+Press ~INPUT_SHOP_BUY~ to begin browsing clothing items.	اضغط ~INPUT_SHOP_BUY~ عشان تبدأ تتصفّح الملابس.
+Press ~INPUT_ATTACK|PromptId=CTX_SWING~ to shoot	اضغط ~INPUT_ATTACK|PromptId=CTX_SWING~ عشان تطلق
+Press ~INPUT_MAP_MENU_ACCEPT|UrgentPulse~ to set a destination	اضغط ~INPUT_MAP_MENU_ACCEPT|UrgentPulse~ عشان تحدّد وجهة
+Close the map ~INPUT_FRONTEND_PAUSE|UrgentPulse~	اقفل الخريطة ~INPUT_FRONTEND_PAUSE|UrgentPulse~
+Hold ~INPUT_FRONTEND_PAUSE~ to view the map.	استمرّ ضاغط ~INPUT_FRONTEND_PAUSE~ عشان تشوف الخريطة.
+Press ~INPUT_SPECIAL_ABILITY|UrgentPulse~ to focus	اضغط ~INPUT_SPECIAL_ABILITY|UrgentPulse~ عشان تركّز
+Press ~INPUT_INTERACT_LOCKON_POS|UrgentPulse~ to greet Joey	اضغط ~INPUT_INTERACT_LOCKON_POS|UrgentPulse~ عشان تسلّم على جوي
+Use ~INPUT_VEH_ATTACK~ to fire	استعمل ~INPUT_VEH_ATTACK~ عشان تطلق النار
+~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to locate the source of noises.	~b~ركّز بـ ~INPUT_SPECIAL_ABILITY~~b~ عشان تلاقي مصدر الأصوات.
+Release ~INPUT_OPEN_WHEEL_MENU~ to close your loadout	أفلت ~INPUT_OPEN_WHEEL_MENU~ عشان تقفل عتادك
+Crouch ~INPUT_DUCK~ and move quietly to stay hidden.	انحني بـ ~INPUT_DUCK~ وتحرّك بهدوء عشان تفضل مختبئ.
+Press ~INPUT_DANCE_FLOURISH~ to add flair.	اضغط ~INPUT_DANCE_FLOURISH~ عشان تزيد لمسة حلوة.
+Hold ~INPUT_VEH_BRAKE~ to reverse.	استمرّ ضاغط ~INPUT_VEH_BRAKE~ عشان ترجّع للخلف.
+Release ~INPUT_ATTACK|PromptId=CTX_CHARGE,Gutter~ to shoot	أفلت ~INPUT_ATTACK|PromptId=CTX_CHARGE,Gutter~ عشان تطلق
+Press ~INPUT_MAP_MENU_LEFT~ to go back to the index	اضغط ~INPUT_MAP_MENU_LEFT~ عشان ترجع للفهرس
+Release ~INPUT_OPEN_WHEEL_MENU~ to equip the gun	أفلت ~INPUT_OPEN_WHEEL_MENU~ عشان تجهّز المسدس
+Hold ~INPUT_SHOW_SWITCH_CHARACTER~ if you want to call ~1~ for backup.	استمرّ ضاغط ~INPUT_SHOW_SWITCH_CHARACTER~ إذا تبي تستدعي ~1~ عشان يساعدك.
+Hold ~INPUT_AIM~ to talk to the ~o~clerk~s~	استمرّ ضاغط ~INPUT_AIM~ عشان تتكلّم مع ~o~الموظف~s~
+Press ~INPUT_OPEN_WHEEL_MENU~ to take them	اضغط ~INPUT_OPEN_WHEEL_MENU~ عشان تاخذهم
+Press ~INPUT_AIM|UrgentPulse~ to scope out the deal	اضغط ~INPUT_AIM|UrgentPulse~ عشان تتفحّص الصفقة
+Press ~INPUT_MAP_MENU_RIGHT~ to open the Story tab	اضغط ~INPUT_MAP_MENU_RIGHT~ عشان تفتح تبويب القصة
+Select the fishing rod and press ~INPUT_GAME_MENU_ACCEPT~ to equip	اختر سنارة الصيد واضغط ~INPUT_GAME_MENU_ACCEPT~ عشان تجهّزها
+Hold ~INPUT_DANCE|UrgentPulse~ to start dancing	استمرّ ضاغط ~INPUT_DANCE|UrgentPulse~ عشان تبدأ ترقص
+Press ~INPUT_TOGGLE_HOLSTER~ to quickly equip or holster your gun.	اضغط ~INPUT_TOGGLE_HOLSTER~ عشان تجهّز أو تخبّي سلاحك بسرعة.
+Release ~INPUT_OPEN_WHEEL_MENU~ to equip your binoculars	أفلت ~INPUT_OPEN_WHEEL_MENU~ عشان تجهّز المنظار
+Hold ~INPUT_CINEMATIC_CAM_EXIT~ to exit ~b~cinematic camera~b~.	استمرّ ضاغط ~INPUT_CINEMATIC_CAM_EXIT~ عشان تطلع من ~b~الكاميرا السينمائية~b~.
+Press ~INPUT_MELEE_ATTACK~ to attack	اضغط ~INPUT_MELEE_ATTACK~ عشان تهاجم
+Press ~INPUT_VEH_TOGGLE_HOLSTER|UrgentPulse~ to equip a weapon	اضغط ~INPUT_VEH_TOGGLE_HOLSTER|UrgentPulse~ عشان تجهّز سلاح
+Hold ~INPUT_VEH_FLY_THROTTLE_UP~ to take off and climb	استمرّ ضاغط ~INPUT_VEH_FLY_THROTTLE_UP~ عشان تقلع وتصعد
+Close the map ~INPUT_MAP|UrgentPulse~	اقفل الخريطة ~INPUT_MAP|UrgentPulse~
+Press ~INPUT_COVER~ to take cover.	اضغط ~INPUT_COVER~ عشان تحتمي.
+Hold ~INPUT_REVEAL_HUD~ to quickly view nearby tasks and locations.	استمرّ ضاغط ~INPUT_REVEAL_HUD~ عشان تشوف المهام والأماكن القريبة بسرعة.
+Hold ~INPUT_SHOW_SWITCH_CHARACTER~ and ask ~1~ to help you out.	استمرّ ضاغط ~INPUT_SHOW_SWITCH_CHARACTER~ واطلب من ~1~ يساعدك.
+Hold ~INPUT_FOCUS_CAM~ to look at the target.	استمرّ ضاغط ~INPUT_FOCUS_CAM~ عشان تنظر للهدف.
+Hold ~INPUT_INTERACT_LOCKON_VEH|UrgentPulse~ to look at ~o~Joey~s~	استمرّ ضاغط ~INPUT_INTERACT_LOCKON_VEH|UrgentPulse~ عشان تنظر لـ ~o~جوي~s~
+Use ~INPUT_VEH_PLANE_PITCH_DOWN_ONLY~ to descend	استعمل ~INPUT_VEH_PLANE_PITCH_DOWN_ONLY~ عشان تنزل
+Press ~INPUT_FRONTEND_LB~ to pick up weapon.	اضغط ~INPUT_FRONTEND_LB~ عشان تاخذ السلاح.
+Press ~INPUT_FRONTEND_LB~ to switch to the weapon just picked up.	اضغط ~INPUT_FRONTEND_LB~ عشان تبدّل للسلاح اللي أخذته الحين.
+Press ~INPUT_PHONE~ to use phone shortcuts	اضغط ~INPUT_PHONE~ عشان تستخدم اختصارات الجوال
+Release ~INPUT_OPEN_WHEEL_MENU~ to equip your metal detector	أفلت ~INPUT_OPEN_WHEEL_MENU~ عشان تجهّز جهاز المعادن
+Hold ~INPUT_VEH_OPEN_VEHICLE_MENU~ to view your vehicle options	استمرّ ضاغط ~INPUT_VEH_OPEN_VEHICLE_MENU~ عشان تشوف خيارات المركبة
+Press ~INPUT_PING_SP|UrgentPulse~ to set destination	اضغط ~INPUT_PING_SP|UrgentPulse~ عشان تحدّد وجهة
+Press ~INPUT_MAP|UrgentPulse~ to open the map	اضغط ~INPUT_MAP|UrgentPulse~ عشان تفتح الخريطة
+Press ~INPUT_SPECIAL_ABILITY|UrgentPulse~ to stop focusing	اضغط ~INPUT_SPECIAL_ABILITY|UrgentPulse~ عشان توقف التركيز
+Use ~INPUT_SNIPER_ZOOM_IN_SECONDARY~ to zoom in	استعمل ~INPUT_SNIPER_ZOOM_IN_SECONDARY~ عشان تقرّب العدسة
+Hold ~INPUT_MAINTAIN_RADAR_MODE|UrgentPulse~ to view nearby locations	استمرّ ضاغط ~INPUT_MAINTAIN_RADAR_MODE|UrgentPulse~ عشان تشوف الأماكن القريبة
+Use ~INPUT_VEH_PLANE_PITCH_UP_ONLY~ to take off	استعمل ~INPUT_VEH_PLANE_PITCH_UP_ONLY~ عشان تقلع
+Hold ~INPUT_MELEE_BLOCK~ to block	استمرّ ضاغط ~INPUT_MELEE_BLOCK~ عشان تصدّ
+Press ~INPUT_ATTACK|PromptId=CTX_CHARGE~ to pull the cue back	اضغط ~INPUT_ATTACK|PromptId=CTX_CHARGE~ عشان تسحب عصا البلياردو للوراء
+~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to locate the lost drug packages.	~b~ركّز بـ ~INPUT_SPECIAL_ABILITY~~b~ عشان تلاقي طرود المخدرات المفقودة.
+Hold ~INPUT_INTERACT_LOCKON~ to interact with someone near you.	استمرّ ضاغط ~INPUT_INTERACT_LOCKON~ عشان تتفاعل مع أحد جنبك.
+Check the map index ~INPUT_MAP~ for tasks and things to do.	تفحّص فهرس الخريطة ~INPUT_MAP~ عشان تشوف المهام والأشياء اللي تسويها.
+Open the map from the Pause menu ~INPUT_FRONTEND_PAUSE~	افتح الخريطة من قائمة الإيقاف ~INPUT_FRONTEND_PAUSE~
+~b~Tip:~b~ Press ~INPUT_SPRINT~ to run and again to sprint.	~b~نصيحة:~b~ اضغط ~INPUT_SPRINT~ عشان تجري، واضغطه مرة ثانية عشان تركض بسرعة.
+Press ~INPUT_SPRINT~ to sprint.	اضغط ~INPUT_SPRINT~ عشان تركض بسرعة.
+Toggle view with ~INPUT_ACCURATE_AIM~ while aiming.	بدّل الرؤية بـ ~INPUT_ACCURATE_AIM~ وأنت تصوّب.
+Toggle with ~INPUT_WEAPON_SPECIAL~ while aiming.	بدّل بـ ~INPUT_WEAPON_SPECIAL~ وأنت تصوّب.
+Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to hold the gator's tail.	استمرّ ضاغط ~INPUT_SCRIPT_LT~ و ~INPUT_SCRIPT_RT~ عشان تمسك ذيل التمساح.
+Hold ~INPUT_SCRIPT_LT~ and ~INPUT_SCRIPT_RT~ to lift the couch.	استمرّ ضاغط ~INPUT_SCRIPT_LT~ و ~INPUT_SCRIPT_RT~ عشان ترفع الكنبة.
+Hold ~INPUT_COVER~ to spread manure.	استمرّ ضاغط ~INPUT_COVER~ عشان تنثر السماد.
+Hold ~INPUT_ATTACK~ to throw the Finbuster.	استمرّ ضاغط ~INPUT_ATTACK~ عشان ترمي الفاين باستر.
+Press ~INPUT_FOCUS_CAM~ to look at the turbine.	اضغط ~INPUT_FOCUS_CAM~ عشان تنظر للتربين.
+View any optional objectives on the ~b~map ~INPUT_MAP~~b~	شوف الأهداف الاختيارية على ~b~الخريطة ~INPUT_MAP~~b~
+Press ~INPUT_MELEE_ATTACK~ to fight	اضغط ~INPUT_MELEE_ATTACK~ عشان تتقاتل
+Hold ~INPUT_VEH_HANDBRAKE~ while steering to perform a sharper turn.	استمرّ ضاغط ~INPUT_VEH_HANDBRAKE~ وأنت تدير عشان تنعطف بحِدّة.
+Hold ~INPUT_SELECT_RADAR_MODE~ to view the different camera options.	استمرّ ضاغط ~INPUT_SELECT_RADAR_MODE~ عشان تشوف خيارات الكاميرا.
+Press ~INPUT_VEHICLE_MELEE~ to kick.	اضغط ~INPUT_VEHICLE_MELEE~ عشان تركل.
+~b~Focus ~INPUT_SPECIAL_ABILITY~~b~ to find Princess.	~b~ركّز بـ ~INPUT_SPECIAL_ABILITY~~b~ عشان تلاقي برينسس.
+Press ~INPUT_MELEE_BLOCK~ at the right moment to counter.	اضغط ~INPUT_MELEE_BLOCK~ باللحظة المناسبة عشان تصدّ وتردّ.
+Hold ~INPUT_MELEE_BLOCK~ to block.	استمرّ ضاغط ~INPUT_MELEE_BLOCK~ عشان تصدّ.
+Hold ~INPUT_LOOK_BEHIND~ to look behind you.	استمرّ ضاغط ~INPUT_LOOK_BEHIND~ عشان تلتفت لوراك.
+Press ~INPUT_SPRINT~ to run.~n~Press ~INPUT_SPRINT~ again to sprint.	اضغط ~INPUT_SPRINT~ عشان تجري.~n~اضغطه مرة ثانية عشان تركض بسرعة.
+Hold ~INPUT_INTERACT_LOCKON~ to interact.	استمرّ ضاغط ~INPUT_INTERACT_LOCKON~ عشان تتفاعل.
+Hold ~INPUT_SPRINT~ to run.~n~Repeatedly tap ~INPUT_SPRINT~ to sprint.	استمرّ ضاغط ~INPUT_SPRINT~ عشان تجري.~n~كرّر الضغط على ~INPUT_SPRINT~ عشان تركض بسرعة.
+Press ~INPUT_TAG_TARGET~ to tag and keep track of enemies.	اضغط ~INPUT_TAG_TARGET~ عشان تعلّم الأعداء وتتابعهم.
+Press ~INPUT_SPECIAL_ABILITY~ to focus and reveal nearby enemies.	اضغط ~INPUT_SPECIAL_ABILITY~ عشان تركّز وتظهر لك الأعداء القريبين.
+Press ~INPUT_REVEAL_HUD~ to view your cash and BuckMe balances.	اضغط ~INPUT_REVEAL_HUD~ عشان تشوف رصيدك من الفلوس وBuckMe.
+Hold ~INPUT_SHOW_SWITCH_CHARACTER~ to hand over bags to your partner.	استمرّ ضاغط ~INPUT_SHOW_SWITCH_CHARACTER~ عشان تسلّم الأكياس لشريكك.
+Hold ~INPUT_SHOW_SWITCH_CHARACTER~ to split up from your partner.	استمرّ ضاغط ~INPUT_SHOW_SWITCH_CHARACTER~ عشان تفترق عن شريكك.
+Choose whether you hold or press ~INPUT_AIM~ to aim.	اختر إذا تبي تضغط بس أو تاستمر ضاغط ~INPUT_AIM~ عشان تصوّب.
+Inverts the movement of ~INPUT_MOVE_UD~ when swimming underwater.	يعكس حركة ~INPUT_MOVE_UD~ لما تسبح تحت الماء.
+Press ~INPUT_ENTER~ to get in your ride.	اضغط ~INPUT_ENTER~ عشان تركب موصلتك.
+Open the ~b~map~b~ ~INPUT_MAP~ to set a destination.	افتح ~b~الخريطة~b~ ~INPUT_MAP~ عشان تحدّد وجهة.
+Press ~INPUT_MELEE_ATTACK~ to push or slap nearby customers.	اضغط ~INPUT_MELEE_ATTACK~ عشان تدفع أو تصفع الزباين القريبين.
+
+# ===== Recurring Dialogue & Street Slang (Saudi dialect) =====
+What?	وش؟
+Fuck you!	يالعن!
+Hey.	هاي.
+Okay...	طيب...
+Yeah.	أيوه.
+Okay.	طيب.
+Hey!	هاي!
+Huh?	هاه؟
+Fuck!	لعنة!
+Yeah...	أيوه...
+What's up?	وش الأخبار؟
+What the fuck?	وش هذي؟ / إيش صار؟
+Ah!	آه!
+Uh-huh.	أوه هه.
+Hello?	ألو؟
+Oh shit!	يا ساتر!
+Shit!	يا خسارة!
+Motherfucker!	يا ابن الحرام!
+Thanks.	يعطيك العافية.
+Let's go!	يلا نروح!
+Fuck off!	انصرف!
+You good?	أنت بخير؟
+What the hell?	وش الجحيم؟
+Yeah?	أيوه؟
+Mm-hmm.	مم هه.
+The fuck?	وش؟
+No!	لا!
+Sure.	أكيد.
+Yup.	أيوه.
+Yo!	يا رجل!
+Bitch!	يا حمار!
+What was that?	وش كانت هذي؟
+Hey...	هاي...
+Yeah!	أيوه!
+Yo.	يا رجل.
+Woo!	ووو!
+Uh-huh...	أوه هه...
+Shit.	خسارة.
+Alright.	تمام.
+The hell?	وش؟
+Argh!	آرغ!
+Ahh!	آه!
+Alright...	تمام...
+Shit...	يا ساتر...
+C'mon!	يلا!
+Anyway...	على أي حال...
+Thank you.	شكراً.
+Whatever...	مهما...
+Whoa!	واو!
+Let's go.	يلا نروح.
+Oh my God!	يا إلهي!
+Whatever.	مهما.
+Agh!	آخ!
+Mmhmm.	مم هه.
+What's good?	وش الأخبار؟
+Yep.	أيوه.
+Uh huh.	أوه هه.
+Move!	تحرّك!
+Back off!	تراجع!
+Cool.	فخم.
+Fuck.	لعنة.
+Go to hell!	روح لجهنم!
+Bye.	باي.
+Ay!	أي!
+See ya.	أشوفك.
+Back up!	ارجع لوراك!
+Yeah, okay.	أيوه، طيب.
+Get down!	انبطح!
+Oh fuck!	يا لعنة!
+Stop!	قف!
+The hell was that?	وش كانت هذي؟
+Later.	لاحقاً.
+For sure.	بالتأكيد.
+Thanks...	يعطيك العافية...
+Okay!	طيب!
+Wait, what?	استنى، وش؟
+You need something?	تبي شي؟
+Come on!	يلا!
+Ugh!	أخس!
+What's going on?	وش صاير؟
+In Spanish: Fuck you!	بالإسباني: يالعن!
+Get away from me!	ابتعد عني!
+Uh huh...	أوه هه...
+Hi.	أهلاً.
+What are you doing?	وش تسوي؟
+Oh God!	يا إلهي!
+Asshole!	يا حمار!
+Sure...	أكيد...
+Really?	جد؟
+Mm.	مم.
+Hell yeah.	أكيد يا رجل!
+'Ey!	يا!
+Leave me alone!	اتركني لحالي!
+C'mon.	يلا.
+Fuck you.	يالعن.
+Nice.	حلو.
+Hello.	أهلاً.
+Got it.	فهمت.
+Piece of shit!	يا زبال!
+Here.	هذا.
+Fucker!	يا ابن الحرام!
+Yo...	يا رجل...
+Damn.	يا ساتر.
+Excuse me.	لو سمحت.
+Oh, shit!	يا ساتر!
+What do you want?	وش تبي؟
+Eat shit!	اذهب لجهنم!
+You okay?	أنت تمام؟
+Nope.	لا.
+Move.	تحرّك.
+Clear!	المكان فاضي!
+Mm...	مم...
+Watch out.	انتبه.
+Yeah, yeah.	أيوه، أيوه.
+Okay then...	طيب إذن...
+No.	لا.
+Doo-doo!	بوو!
+Holy shit!	يا إلهي!
+Screw you!	يالعن!
+Get off me!	ابعد عني!
+Fuck...	لعنة...
+That's it!	هذا كذا! / خلاص!
+Yes!	أيوه!
+Oh shit...	يا ساتر...
+Where you going?	وين رايح؟
+'Scuse me.	لو سمحت.
+Yes?	نعم؟
+Oh!	أوه!
+On it.	أنا عليه.
+A'ight.	تمام.
+Bitch ass!	يا جبان!
+What now?	وش الحين؟
+Pussy!	يا جبان!
+The fuck was that?	وش كانت هذي؟
+Fuck off.	انصرف.
+Okay?	طيب؟
+Hell yeah!	أكيد يا رجل!
+Get the fuck out!	اخرج برا!
+In Spanish: What's up?	بالإسباني: وش الأخبار؟
+Ow!	آخ!
+Oh yeah?	أوه، كذا؟
+Hi!	أهلاً!
+Now what?	وش الحين؟
+So...	إذن...
+Come on.	يلا.
+Fuck it!	خلاص، يالعن!
+Go!	روح!
+Mmm.	ممم.
+Oh yeah.	أوه، أيوه.
+Can I help you?	أقدر أساعدك؟
+Don't touch me!	لا تلمسني!
+Who the fuck are you?	مين أنت أصلاً؟
+Appreciate it.	يعطيك العافية.
+Sorry.	آسف.
+Excuse me?	لو سمحت؟
+Stop the vehicle!	أوقف المركبة!
+Go fuck yourself!	روح لحالك!
+Seriously?	جد؟
+Gah!	آخ!
+Ugh...	أخس...
+Of course.	طبعاً.
+Mm-hmm...	مم هه...
+You hear that?	سمعتَ ذا؟
+Right.	صح.
+Get 'em!	مسكوه!
+Stop resisting!	لا تقاوم!
+Nah.	لا.
+'Sup?	وش؟
+Damn!	يا ساتر!
+Watch it.	انتبه.
+Uh...	أه...
+Get the fuck outta here!	انصرف من هنا!
+Stop it!	أوقف!
+Yeah, sure.	أيوه، أكيد.
+Get fucked!	يالعن!
+No problem.	ما في مشكلة.
+Yup...	أيوه...
+Whoa...	واو...
+Yes...	نعم...
+Alright then...	طيب إذن...
+What the hell was that?	وش كانت هذي؟
+Huh...	هاه...
+Yes.	نعم.
+What is wrong with you?	وش فيك؟
+You got it.	فهمت.
+'Ey.	يا.
+All good.	كل شي تمام.
+Right...	صح...
+Fuck yeah!	أكيد يا رجل!
+Oh...	أوه...
+Hey! Hey!	هاي! هاي!
+Get back!	ارجع لوراك!
+Hello!	أهلاً!
+Fuck outta here!	انصرف من هنا!
+You done?	خلصت؟
+Hm...	همم...
+Enough!	خلاص!
+You ready?	جاهز؟
+Bye!	باي!
+Open fire!	افتحوا النار!
+Mmhmm...	مم هه...
+In Spanish: Fuck!	بالإسباني: لعنة!
+Good.	كويس.
+Get your hands off me!	ارفع إيدك عني!
+Uh, what?	أه، وش؟
+Hey, hey!	هاي، هاي!
+You know it.	أكيد تعرف.
+What you want?	وش تبي؟
+Get out!	اخرج!
+Go away!	روح من هنا!
+You like that?	عجبك كذا؟
+Watch out!	انتبه!
+Die!	مووت!
+Sounds good.	فكرة حلوة.
+How's it going?	شلون الأحوال؟
+'Sup.	وش.
+Leave me the fuck alone!	اتركني لحالي!
+Asshole...	يا حمار...
+Go, go, go!	يلا، يلا، يلا!
+Hi...	أهلاً...
+Hey there.	هاي يا رجل.
+What's goin' on?	وش صاير؟
+Don't move!	لا تتحرّك!
+My bad.	عذراً، غلطتي.
+Hello...	أهلاً...
+I see 'em!	شفتهم!
+Drop the weapon!	ارمِ السلاح!
+Yeah, okay...	أيوه، طيب...
+Hey, what's up?	هاي، وش الأخبار؟
+Whoa, what?	واو، وش؟
+Watch it!	انتبه!
+Coming through.	أنا مارّ.
+Goddamn!	يا إلهي!
+Oh yeah...	أوه، أيوه...
+What the fuck was that?	وش كانت هذي؟
+Hey there!	هاي يا رجل!
+Yo, what?	يا رجل، وش؟
+You see that?	شفت ذا؟
+'Kay...	طيب...
+Bye...	باي...
+Suck my dick!	يالعن!
+Uh, yeah?	أه، أيوه؟
+Wow.	واو.
+Fine.	تمام.
+Motherfucker...	يا ابن الحرام...
+Why?	ليش؟
+I got you.	أنا معاك.
+Let's do it.	يلا نسويها.
+Back the fuck up!	ارجع لوراك!
+Here you go.	هذا لك.
+Enjoy.	استمتع.
+The fuck is wrong with you?	وش فيك؟
+Shut up!	اسكت!
+Oh, fuck!	يا لعنة!
+Do not move!	لا تتحرّك أبداً!
+Ooh!	أوه!
+No...	لا...
+Back up.	ارجع لوراك.
+For real?	جد؟
+Oh shit.	يا ساتر.
+Peace.	سلام.
+Do it!	سوّيها!
+Oh, shit.	يا ساتر.
+Police! Don't move!	شرطة! لا تتحرّك!
+Officer down!	ضابط سقط!
+Ugh.	أخس.
+Whoa.	واو.
+Jason.	جايسون.
+Hmm...	همم...
+Appreciate you.	يعطيك العافية.
+Just leave me alone!	بس اتركني لحالي!
+Get the fuck away from me!	ابتعد عني!
+Dumbass...	يا غبي...
+Shut the fuck up!	اسكت!
+A'ight...	تمام...
+Ah, shit!	آه، يا ساتر!
+You alright?	أنت تمام؟
+Uh... what?	أه... وش؟
+Lost visual!	فقدنا الرؤية!
+Hey, man.	هاي يا رجل.
+Yo, what the fuck?	يا رجل، وش هذي؟
+Come on...	يلا...
+Shots fired!	أطلقوا النار!
+Fuck you, bitch!	يالعن!
+Ah shit!	آه، يا ساتر!
+C'mere.	تعال هنا.
+Fuck this!	خلاص، يالعن!
+Huh.	هاه.
+Wow...	واو...
+Man, fuck you!	يا رجل، يالعن!
+Damn...	يا ساتر...
+What the fuck is wrong with you?	وش فيك أصلاً؟
+Hey, hey, hey!	هاي، هاي، هاي!
+Well?	إذن؟
+Oh fuck...	يا لعنة...
+Thank you!	شكراً!
+Oh my God.	يا إلهي.
+Lucia.	لوسيا.
+
+# ===== Settings / Save / Menu Details =====
+SETTINGS	الإعدادات
+MAP	الخريطة
+SAVE	حفظ
+LOAD	تحميل
+Load	تحميل
+Autosave	الحفظ التلقائي
+Autosave Failed	فشل الحفظ التلقائي
+Autosave Successful	تم الحفظ التلقائي
+Couldn't Autosave	ما قدرنا نحفظ تلقائياً
+Couldn't Load	ما قدرنا نحمّل
+Couldn't Save	ما قدرنا نحفظ
+Save Error	خطأ في الحفظ
+Load Error	خطأ في التحميل
+Not saved as console storage is full	ما انحفظ لأن مساحة التخزين ممتلئة
+Choose another saved game or start a new one.	اختر لعبة محفوظة ثانية أو ابدأ واحدة جديدة
+Change Language?	تبغى تبدّل اللغة؟
+Change Settings?	تبغى تبدّل الإعدادات؟
+Delete Saved Game?	تحذف اللعبة المحفوظة؟
+Load Saved Game?	تحمّل اللعبة المحفوظة؟
+Overwrite Saved Game?	تكتب فوق اللعبة المحفوظة؟
+Save Game?	تحفظ اللعبة؟
+Save Settings?	تحفظ الإعدادات؟
+Restore Default Settings?	ترجّع الإعدادات للأصل؟
+Turn Autosave Off	إطفاء الحفظ التلقائي
+Switch Autosave Off?	تطفّي الحفظ التلقائي؟
+No Saved Games	ما فيه ألعاب محفوظة
+No Saved Games Present	ما فيه ألعاب محفوظة حالياً
+No recent entries to display here	ما فيه مدخلات جديدة تعرض هنا
+Unsaved	غير محفوظ
+Saved to Captures on your console	انحفظ في اللقطات على جهازك
+Can't save during active content	ما تقدر تحفظ أثناء نشاط جاري
+Can't save during combat	ما تقدر تحفظ أثناء القتال
+Can't save when cheats are active	ما تقدر تحفظ والغش مفعّل
+Can't save while in a mission	ما تقدر تحفظ وأنت داخل مهمة
+Can't save while wanted	ما تقدر تحفظ وأنت مطلوب
+Quit Mission	انسحب من المهمة
+Quit Mission?	تنسحب من المهمة؟
+Restart Mission	أعد المهمة
+Mission Replay	إعادة المهمة
+Mission Only	المهمة فقط
+Mission Update	تحديث المهمة
+Resume Journey	استكمل الرحلة
+View On Map	اعرض على الخريطة
+View on Map	اعرض على الخريطة
+View Controls	اعرض أزرار التحكم
+Vehicle Controls	تحكم المركبة
+Radio Controls	تحكم الراديو
+Loadout	العتاد
+Manage Loadout	إدارة العتاد
+Loadout - Items & Clothing	العتاد - الغراض والملابس
+Loadout - Weapons	العتاد - الأسلحة
+Subtitles & Captions	الترجمة والنصوص المصاحبة
+Audio Descriptions	الوصف الصوتي
+Audio Descriptions Volume	مستوى صوت الوصف الصوتي
+Mono Audio	صوت أحادي
+3D Map Rotation	تدوير الخريطة ثلاثي الأبعاد
+Minimap	الخريطة الصغيرة
+Minimap Always On	الخريطة الصغيرة دايماً
+Minimap Size	حجم الخريطة الصغيرة
+Minimap Blip Size	حجم علامات الخريطة الصغيرة
+Map Blip Size	حجم علامات الخريطة
+Minimap & Compass (Dynamic)	الخريطة الصغيرة والبوصلة (ديناميكية)
+Minimap (Dynamic)	الخريطة الصغيرة (ديناميكية)
+Show Minimap in Vehicles	إظهار الخريطة الصغيرة داخل المركبات
+Show Minimap on HUD Reveal	إظهار الخريطة الصغيرة عند إظهار الواجهة
+Show Minimap while Wanted	إظهار الخريطة الصغيرة لما تكون مطلوب
+Show Minimap with Destinations	إظهار الخريطة الصغيرة مع الوجهات
+Minimap always displays during gameplay.	الخريطة الصغيرة تظهر دايم أثناء اللعب.
+Minimap displays dynamically or on demand.	الخريطة الصغيرة تظهر تلقائياً أو عند الطلب.
+Displays the compass when wanted.	تظهر البوصلة لما تكون مطلوب.
+Displays your equipped weapon on the HUD.	تظهر سلاحك المجهّز على الواجهة.
+Controls distance between camera and player.	تتحكم بالمسافة بين الكاميرا واللاعب.
+Controls the headlights.	تتحكم بالأنوار الأمامية.
+Controls the turn signals.	تتحكم بإشارات الانعطاف.
+Inverted Controls	تحكم معكوس
+Lock-On Display	عرض التثبيت على الهدف
+The language of the UI.	لغة القوائم والواجهة.
+The size of blips on the map.	حجم العلامات على الخريطة.
+The size of blips on the minimap.	حجم العلامات على الخريطة الصغيرة.
+The size of subtitles and closed captions.	حجم الترجمة والنصوص المصاحبة.
+The size of the minimap on the HUD.	حجم الخريطة الصغيرة على الواجهة.
+The volume of all game audio.	مستوى صوت اللعبة كامل.
+The volume of audio descriptions.	مستوى صوت الوصف الصوتي.
+More options available in the Settings menu.	خيارات أكثر موجودة في قائمة الإعدادات.
+Phone Display	عرض الجوال
+Set Destination	حدّد الوجهة
+Map Pin Expired	انتهت صلاحية العلامة
+Map Pin Unavailable	العلامة غير متاحة
+Map Updates	تحديثات الخريطة
+Rockstar Games Online Services Unavailable	خدمات روكستار أونلاين غير متاحة
+Banned from Rockstar Games Online Services	ممنوع من خدمات روكستار أونلاين
+Suspended from Rockstar Games Online Services	موقوف من خدمات روكستار أونلاين
+See online for details.	شوف الأونلاين للتفاصيل.
+Downloading	جاري التنزيل
+Initializing download	جاري تجهيز التنزيل
+Your game will be saved in your chosen slot.	لعبتك بتنحفظ في الخانة اللي اخترتها.
+Your saved game has been permanently deleted.	لعبتك المحفوظة انحذفت نهائياً.
+Save your progress in a new slot.	احفظ تقدمك في خانة جديدة.
+Park a vehicle in this area to save it.	اركن سيارة في هذي المنطقة عشان تحفظها.
+Screenshot not saved. Try again later.	ما انحفظت الصورة. حاول مرة ثانية بعدين.
+View Video	شاهد الفيديو
+Watch Video	شاهد الفيديو
+Video Player	مشغّل الفيديو
+Video Recorder	مسجّل الفيديو
+Video Games Played	ألعاب الفيديو اللي لعبتها
+
+# ===== Speaker Names (transliterated) =====
+Jason	جايسون
+Lucia	لوسيا
+Player	اللاعب
+Cal	كال
+Diego	دييغو
+Jordy	جوردي
+Andrea	أندريا
+Elonzo	إيلونزو
+Vicki	فيكي
+Tip Dollaz	tip دولاز
+Jacki	جاكي
+Marv	مارف
+Raina	رينا
+Nate	نيت
+Dre'Quan	دريكوان
+Billy	بيلي
+DJ Pretzel	دي جي بريتزل
+Ali	علي
+Kenton	كينتون
+Hank	هانك
+Galecki	غاليكسي
+Chuck	تشاك
+Valentina	فالنتينا
+Yolanda	يولاندا
+Santino	سانتينو
+Bianca Celestino	بيانكا سيليستينو
+Wade Howard	ويد هوارد
+Pricilla	بريسيلا
+Darianna	داريانا
+Little Sam	سام الصغير
+Donnie	دوني
+Bush	بوش
+Zach	زاك
+ZARIA	زاريا
+Wyman	وايمن
+Levi	ليفي
+Castro	كاسترو
+Mandy	ماندي
+Kordell	كورديل
+Bert	بيرت
+LaVaughn	لافون
+Halifax	هاليفاكس
+Kat	كات
+Andy	أندي
+Marti	مارتي
+Dunk	دونك
+Scarlet Sun	صن قرمزي
+Emelda	إيميلدا
+Kamal	كمال
+Donatello	دوناتيلو
+Cerise	سيريز
+DJ Clipse	دي جي كليبس
+Hitman Herbert	القاتل هربرت
+Vypertec	فايبرتك
+Doug	دوغ
+Dardan	داردان
+Hector	هكتور
+Hammer Lady	المرأة المطرقة
+Florencio	فلورينسيو
+Pete	بيت
+Floyd Martin	فلويد مارتن
+Dorean	دوريان
+Officer Gutierrez	الضابط غوتيريز
+Danny	داني
+Jada Watts	جيدا واتس
+Bledar	بليدار
+The Dimez	ذا دايمز
+Sparky	سباركي
+DWNPLY	داونبلاي
+Tommy	تومي
+Beau Carson	بو كارسون
+Brainwashing Voice	صوت غسيل الدماغ
+Rolo	رولو
+Enrique Romero	إنريكي روميرو
+Burim	بوريم
+Government spy	جاسوس حكومي
+Chester Fuller	تشستر فولر
+Annabelle	أنابل
+Evelyn	إيفلين
+Cameron	كاميرون
+Miss Mojo	ميس موجو
+Erjon	إرجون
+Royce	رويس
+Big Mike	مايك الكبير
+Shanese	شانيس
+Officer Jackson	الضابط جاكسون
+Chester	تشستر
+Arnold	أرنولد
+President Russo	الرئيس روسو
+Blair	بلير
+Wax	واكس
+Nicole	نيكول
+Dook	دوك
+Mattia	ماتيا
+Francisco	فرانسيسكو
+Taxi service	خدمة التاكسي
+Jason and Lucia	جايسون ولوسيا
+Linda	ليندا
+Swamp Witch	ساحرة المستنقع
+Pooch	بووتش
+Jaylah	جيلا
+Roscoe	روسكو
+Lexy Campbell	ليكسي كامبل
+Jasir	جاسر
+Dr. Bill	الدكتور بيل
+Raul	راول
+Karim	كريم
+Stefanie	ستيفاني
+Felipe	فيليبي
+
+# ===== High-frequency extras =====
+Electric Vehicle Charger	شاحن السيارة الكهربائية
+Fill up on fuel or quickly service your vehicle.	عبّي وقود أو خلّي سيارتك تتصلى بسرعة.
+Standard	عادي
+Classic	كلاسيكي
+Trailer	مقطورة
+Hmm.	همم.
+What's your problem?	وش مشكلتك؟
+Oh, yeah?	أوه، كذا؟
+Shut up.	اسكت.
+Bitch.	يا حمار.
+I got you!	أنا معاك!
+Dumbass!	يا غبي!
+In Spanish: Shit!	بالإسباني: يا ساتر!
+In Spanish: Fuck off!	بالإسباني: انصرف!
+In Spanish: What?	بالإسباني: وش؟
+In Spanish: Motherfucker!	بالإسباني: يا ابن الحرام!
+Goddamn it!	يا إلهي!
+Let's get it!	يلا نبدأ!
+That way!	من ذي الجهة!
+Get the fuck down!	انبطح الحين!
+No doubt.	بلا شك.
+NICE!	فخم!
+There you go.	هذا لك.
+Police! Freeze!	شرطة! قف مكانك!
+Mmhm.	مم هه.
+Need something?	تبي شي؟
+Now!	الحين!
+Goddamn...	يا إلهي...
+I know.	أعرف.
+Get off!	ابعد!
+Jay?	جاي؟
+You serious?	جد؟
+Son of a bitch!	يا ابن الحرام!
+Fucking stop!	أوقف الحين!
+Yeah, whatever.	أيوه، مهما.
+What is it?	وش فيه؟
+Uh, yeah.	أه، أيوه.
+Ah...	آه...
+You motherfucker!	يا ابن الحرام!
+You're dead!	انت ميت!
+Alright!	تمام!
+See ya!	أشوفك!
+Move it!	تحرّك!
+Wassup?	وش؟
+Ah, shit.	آه، يا ساتر.
+Okay then.	طيب إذن.
+Nah, fuck you!	لا، يالعن!
+Thanks!	يعطيك العافية!
+Yeah, yeah...	أيوه، أيوه...
+Anyways...	على أي حال...
+What? What?	وش؟ وش؟
+Yeah, no problem.	أيوه، ما في مشكلة.
+Pass the time with a game of 8-ball pool.	قضّي الوقت بلعبة بلياردو الثمانية.
+Hm?	همم؟
+Leave him alone!	اتركوه لحاله!
+Over here!	هنا!
+On the ground!	على الأرض!
+Can you move?	تقدر تتحرّك؟
+Uh... what's up?	أه... وش الأخبار؟
+Ah, fuck!	آه، لعنة!
+Okay, bye.	طيب، باي.
+Hey! Police!	هاي! شرطة!
+Get the fuck off me!	ابعد عني!
+Got 'em!	مسكتهم!
+That's right.	صح.
+Man...	يا رجل...
+Hell yeah...	أكيد يا رجل...
+What the?	وش هذي؟
+Mhm.	مم.
+Out of the vehicle!	اخرج من المركبة!
+Yeah, I know.	أيوه، أعرف.
+Oh, shit...	يا ساتر...
+Shots fired! Shots fired!	أطلقوا النار! أطلقوا النار!
+Hey?	هاي؟
+Back the fuck off!	تراجع لوراك!
+Don't worry about it.	ما تشيل همّها.
+Gotcha!	فهمت! / مسكتك!
+Nah...	لا...
+Yeah? What?	أيوه؟ وش؟
+Have a good one.	تعيش وتنتعش.
+How you doing?	شلونك؟
+Yup!	أيوه!
+I don't know.	ما أدري.
+Get outta here!	انصرف من هنا!
+What's that?	وش ذا؟
+Fuck was that?	وش كانت هذي؟
+Oh.	أوه.
+I'm good.	أنا تمام.
+Oh God...	يا إلهي...
+What the hell are you doing?	وش تسوي أصلاً؟
+Dumbass.	يا غبي.
+Cut that shit out!	خلاص كذا! / كفّ عن هالهرج!
+Get down from there!	انزل من هناك!
+No, no, no!	لا، لا، لا!
+Bro!	يا أخوي!
+Oops.	أووبس.
+Watch yourself.	انتبه لنفسك.
+Ooh...	أوه...
+Asshole.	يا حمار.
+Moving in!	جايحين! / نتقدّم!
+Where are you going?	وين رايح؟
+Leave us the fuck alone!	اتركونا لحالنا!
+Whoa, what the hell?	واو، وش هذي؟
+What is this?	وش هذا؟
+A'ight then.	تمام إذن.
+What's wrong with you?	وش فيك؟
+Hi?	أهلاً؟
+Yo, what's up?	يا رجل، وش الأخبار؟
+What up?	وش؟
+What the fuck are you doing?	وش تسوي؟
+You Okay?	أنت تمام؟
+C'mon...	يلا...
+Get the fuck back!	ارجع لوراك!
+Do something!	سوّي شي!
+Do you mind?	لو سمحت؟
+Easy.	هدّي.
+Psh...	بشف...
+Sure thing.	أكيد.
+Here we go...	يلا نبدأ...
+Holy fuck!	يا إلهي!
+What's poppin'?	وش صاير؟
+Fuck this...	خلاص، يالعن...
+Stay down!	ابقَ منبطح!
+Nice...	حلو...
+You're done!	خلصت!
+I said stop!	قلت أوقف!
+Thanks, man.	يعطيك العافية يا رجل.

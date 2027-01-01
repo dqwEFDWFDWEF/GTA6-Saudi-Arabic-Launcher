@@ -1,0 +1,27 @@
+GTA VI — Saudi Arabic Localization Launcher / تعريب سعودي للعبة GTA VI
+=====================================================================
+
+Built for: Xbox Series build 1.0.2.1 (game_scarlett_master.exe) running on PC via VODKA 0.9.x.
+No original Rockstar game files, keys, or executable code are bundled in this launcher.
+
+Components used (open source, attribution preserved):
+1. Runtime text + Arabic font hook (gta6_saudi_ar.dll):
+   Compiled from tools/vodka_mod of Tetn5/GTA6-Arabic (github.com/Tetn5/GTA6-Arabic).
+   Hooks GetTextString / widget resolver / subtitle formatter and injects Scaleform
+   Arabic font chunks via DirectStorage. Loaded by VODKA's native mods loader.
+2. Arabic Scaleform font packs (LAF1):
+   ar_font_ibm_plex.bin, ar_font_thmanyah_sans.bin,
+   ar_font_thmanyah_serif.bin, ar_font_tahoma.bin
+   From Tetn5/GTA6-Arabic v0.8 release; underlying typefaces are open fonts
+   (IBM Plex Arabic OFL, Thmanyah Sans/Serif, Tahoma).
+3. English text index / joaat hash table:
+   Hash-to-English mapping used to generate the LAR1 pack comes from
+   psviethoa/gta6-text-lang (extracted from Xbox 1.0.2.1 text tables).
+4. RPF9 research (used to inspect the game package):
+   0x000NULL/vicerpf and Ethan Aldrich's RPF9 format documentation.
+
+The Saudi Arabic translation itself (Data/translations.tsv, 1,066 phrases covering
+33,500+ in-game string hashes) was written for this project.
+
+All game content remains property of Rockstar Games / Take-Two Interactive.
+This is an unofficial fan localization tool. Use with your own legally owned copy.
