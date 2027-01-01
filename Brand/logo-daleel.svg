@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img" aria-label="Daleel logo">
+  <defs>
+    <style>
+      .bg { fill: #0B0D11; }
+      .stroke-gold { stroke: #E7BA4B; fill: none; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+      .accent { stroke: #F5D271; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+      .dot { fill: #F5D271; }
+      .word { font: 700 10px 'IBM Plex Sans Arabic', Arial, sans-serif; fill: #F3F5F9; }
+      .sub { font: 500 3.8px Arial, sans-serif; fill: #A6AFBD; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="64" height="64" rx="14"/>
+
+  <!-- geometric Dal -->
+  <path class="stroke-gold" d="M44 18 L24 18 C18 18 14 22 14 28 L14 34 C14 42 20 48 30 48 L46 48"/>
+
+  <!-- guide marker -->
+  <path class="accent" d="M30 28 L30 36"/>
+  <circle class="dot" cx="30" cy="26.5" r="2.75"/>
+
+  <!-- wordmark preview -->
+  <text class="word" x="32" y="58" text-anchor="middle">دَليل</text>
+</svg>

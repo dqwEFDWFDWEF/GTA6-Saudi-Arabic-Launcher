@@ -13,6 +13,7 @@ namespace Gta6SaudiLauncher.ViewModels;
 /// <summary>Shell view model: module registry, selected tab and the update button in the sidebar.</summary>
 public sealed class ShellViewModel : ObservableObject
 {
+    public const string HomeModuleId = "home";
     public const string LocalizationModuleId = "localization";
 
     private ModuleDescriptor _selectedModule;
@@ -33,8 +34,11 @@ public sealed class ShellViewModel : ObservableObject
         Localization = new LocalizationViewModel();
         Localization.ToastRequested += (message, kind) => ToastRequested?.Invoke(message, kind);
 
-        Modules = new ObservableCollection<ModuleDescriptor>(BuildModules(Localization));
-        _selectedModule = Modules.First(m => m.Id == LocalizationModuleId);
+        var modules = BuildModules(Localization).ToList();
+        var home = new HomeViewModel(modules, SelectModule, Localization.FooterText);
+        modules.Insert(0, new ModuleDescriptor(HomeModuleId, "الرئيسية", "\uE80F", false, home));
+        Modules = new ObservableCollection<ModuleDescriptor>(modules);
+        _selectedModule = Modules.First(m => m.Id == HomeModuleId);
 
         CheckUpdateCommand = new AsyncRelayCommand(CheckUpdateAsync, () => !IsCheckingUpdate && !Localization.IsBusy);
         Localization.BusyChanged += _ => CheckUpdateCommand.RaiseCanExecuteChanged();
@@ -42,27 +46,23 @@ public sealed class ShellViewModel : ObservableObject
 
     private static IEnumerable<ModuleDescriptor> BuildModules(LocalizationViewModel localization)
     {
-        yield return new ModuleDescriptor("home", "الرئيسية", "\uE80F", true, new PlaceholderViewModel(
-            "الرئيسية", "لوحة البداية ونظرة عامة على اللانشر", "\uE80F", "قسم الرئيسية",
-            "لوحة بداية تجمع حالة اللانشر وآخر التحديثات واختصارات سريعة لكل ما تحتاجه — تُضاف هنا لاحقاً."));
-
         yield return new ModuleDescriptor(LocalizationModuleId, "التعريب", "\uE774", false, localization);
 
         yield return new ModuleDescriptor("library", "المكتبة", "\uE8F1", true, new PlaceholderViewModel(
-            "المكتبة", "إدارة الألعاب والمحتوى والإضافات", "\uE8F1", "قسم المكتبة",
-            "مكان مخصص لكل ما تضيفه للانشر لاحقاً: ألعاب، حزم، إضافات، ومحتوى — مع عرض منظم وبحث سريع."));
+            "المكتبة", "ألعابك ومحتواك وإضافاتك في مكان واحد", "\uE8F1", "قسم المكتبة",
+            "مكان مخصص لكل ما تضيفه لاحقاً: ألعاب، حزم، إضافات، ومحتوى — مع عرض منظم وبحث سريع."));
 
         yield return new ModuleDescriptor("tools", "الأدوات", "\uE90F", true, new PlaceholderViewModel(
-            "الأدوات", "أدوات مساعدة إضافية للعبة والترجمة", "\uE90F", "قسم الأدوات",
-            "أدوات إضافية تُبنى هنا: مساعدات للعبة، أدوات ترجمة، وسكربتات سريعة — كل أداة ببطاقتها الخاصة."));
+            "الأدوات", "أدوات مساعدة واختصارات سريعة", "\uE90F", "قسم الأدوات",
+            "أدوات إضافية تُبنى هنا: مساعدات للألعاب، إعدادات سريعة، وسكربتات — كل أداة ببطاقتها الخاصة."));
 
         yield return new ModuleDescriptor("downloads", "التنزيلات", "\uE896", true, new PlaceholderViewModel(
             "التنزيلات", "إدارة التنزيلات والتحديثات", "\uE896", "قسم التنزيلات",
             "متابعة التنزيلات والتحديثات والملفات المحمّلة مع حالة كل عملية وتقدّمها."));
 
         yield return new ModuleDescriptor("settings", "الإعدادات", "\uE713", true, new PlaceholderViewModel(
-            "الإعدادات", "إعدادات اللانشر والمظهر والمزايا", "\uE713", "قسم الإعدادات",
-            "إعدادات عامة للانشر: المظهر، اللغة، المزايا المفعّلة، والنسخ الاحتياطي للإعدادات."));
+            "الإعدادات", "إعدادات دَليل والمظهر والمزايا", "\uE713", "قسم الإعدادات",
+            "إعدادات عامة لدَليل: المظهر، اللغة، المزايا المفعّلة، والنسخ الاحتياطي للإعدادات."));
     }
 
     public ModuleDescriptor SelectedModule

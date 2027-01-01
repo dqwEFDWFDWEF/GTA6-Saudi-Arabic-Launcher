@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img" aria-label="Nabrah logo">
+  <defs>
+    <style>
+      .bg { fill: #0B0D11; }
+      .stroke-gold { stroke: #E7BA4B; fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .wave { stroke: #F5D271; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+      .dot { fill: #F5D271; }
+      .word { font: 700 10px 'IBM Plex Sans Arabic', Arial, sans-serif; fill: #F3F5F9; }
+      .sub { font: 500 4.2px 'IBM Plex Sans Arabic', Arial, sans-serif; fill: #A6AFBD; }
+    </style>
+  </defs>
+
+  <!-- background tile (optional for preview) -->
+  <rect class="bg" x="0" y="0" width="64" height="64" rx="14"/>
+
+  <!-- subtle sound wave -->
+  <path class="wave" d="M10 46 C16 40 20 40 26 46 C32 52 36 52 42 46 C48 40 52 40 54 42"/>
+
+  <!-- geometric noon bowl -->
+  <path class="stroke-gold" d="M16 34 L16 24 C16 16 22 12 32 12 C42 12 48 16 48 24 L48 36"/>
+
+  <!-- noon dot -->
+  <circle class="dot" cx="32" cy="27.5" r="3.5"/>
+
+  <!-- wordmark (preview only; app can use native text) -->
+  <text class="word" x="32" y="57.5" text-anchor="middle">نبْرة</text>
+</svg>

@@ -11,6 +11,9 @@
             </ResourceDictionary.MergedDictionaries>
 
             <!-- ViewModel-first view resolution -->
+            <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+                <views:HomeView/>
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:LocalizationViewModel}">
                 <views:LocalizationView/>
             </DataTemplate>
