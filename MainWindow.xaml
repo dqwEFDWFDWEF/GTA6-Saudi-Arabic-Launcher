@@ -261,32 +261,6 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- ======== Update card ======== -->
-                        <Border x:Name="CardUpdate" Style="{StaticResource Card}" Margin="0,10,0,0" Padding="16,10">
-                            <StackPanel>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="تحديث البرنامج" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="UpdateVersionText" Grid.Column="1" Text="الإصدار الحالي: 2.0.0" FontSize="10.5" Foreground="{StaticResource Text3}" VerticalAlignment="Center"/>
-                                </Grid>
-
-                                <Button x:Name="CheckUpdateBtn" Style="{StaticResource ToolButton}" Height="36" Margin="0,8,0,0" HorizontalAlignment="Stretch" Click="CheckUpdateBtn_Click"
-                                        AutomationProperties.Name="التحقق من التحديث"
-                                        ToolTip="يتحقق من أحدث إصدار ويحدّث البرنامج إن وُجد إصدار أحدث">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                                        <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="12" Foreground="{StaticResource Gold}" VerticalAlignment="Center"/>
-                                        <TextBlock Text="التحقق من التحديث" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <TextBlock x:Name="UpdateStatusText" Text="اضغط «التحقق من التحديث»."
-                                           FontSize="10.5" Foreground="{StaticResource Text3}" Margin="0,7,0,0" TextWrapping="Wrap"/>
-                            </StackPanel>
-                        </Border>
-
                         <!-- ======== Actions ======== -->
                         <StackPanel x:Name="ActionsPanel" Margin="0,10,0,0">
                             <!-- Primary install -->

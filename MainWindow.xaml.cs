@@ -64,7 +64,6 @@ public partial class MainWindow : Window
         SubsToggle.IsChecked = _cfg.SubtitlesOnly;
         GameBox.Text = _cfg.GameDir;
         VodkaBox.Text = _cfg.VodkaDir;
-        UpdateVersionText.Text = $"الإصدار الحالي: {UpdateService.CurrentVersionLabel}";
 
         _pendingExpandPaths = !gameFound || !vodkaFound ||
                              string.IsNullOrEmpty(_cfg.GameDir) || string.IsNullOrEmpty(_cfg.VodkaDir);
@@ -103,21 +102,17 @@ public partial class MainWindow : Window
             if (info.Failed || _busy) return;
             if (!info.Available)
             {
-                UpdateStatusText.Foreground = Res("Emerald");
-                UpdateStatusText.Text = $"أنت على أحدث إصدار ({UpdateService.CurrentVersionLabel}). آخر إصدار على GitHub: {info.Tag}.";
+                AddLog(LogKind.Info, $"أنت على أحدث إصدار ({UpdateService.CurrentVersionLabel}).");
                 return;
             }
             if (string.IsNullOrEmpty(info.DownloadUrl))
             {
-                UpdateStatusText.Foreground = Res("Warn");
-                UpdateStatusText.Text = $"يوجد إصدار أحدث ({info.Tag}) لكن ما فيه ملف تنزيل (.exe أو .zip) في الإصدار.";
                 AddLog(LogKind.Warn, $"فحص تلقائي: الإصدار {info.Tag} بدون ملف تحديث منشور.");
                 return;
             }
-            UpdateStatusText.Foreground = Res("GoldBright");
-            UpdateStatusText.Text = $"يوجد إصدار جديد: {info.Tag} — اضغط «التحقق من التحديث» للتنزيل والتثبيت.";
-            AddLog(LogKind.Info, $"فحص تلقائي: يوجد إصدار جديد {info.Tag}.");
+            AddLog(LogKind.Info, $"يوجد إصدار جديد {info.Tag} — جارٍ تنزيل التحديث وتثبيته.");
             ShowToast($"يوجد تحديث جديد: {info.Tag}", ToastKind.Info);
+            await ApplyUpdateAsync(info);
         }
         catch
         {
@@ -215,75 +210,24 @@ public partial class MainWindow : Window
         FontPreviewText.FontWeight = key is "tajawal_comfort" or "cairo_comfort" ? FontWeights.Bold : FontWeights.SemiBold;
     }
 
-    private async void CheckUpdateBtn_Click(object sender, RoutedEventArgs e)
+    private async Task ApplyUpdateAsync(UpdateInfo info)
     {
-        if (_busy) return;
-        SaveSettings();
-        string url = UpdateService.DefaultRepoUrl;
-        if (!UpdateService.TryParseRepo(url, out _, out _))
-        {
-            UpdateStatusText.Foreground = Res("Danger");
-            UpdateStatusText.Text = "رابط التحديث غير صالح.";
-            ShowToast("رابط التحديث غير صالح", ToastKind.Warn);
-            return;
-        }
-
-        UpdateStatusText.Foreground = Res("Text2");
-        UpdateStatusText.Text = "جارٍ التحقق من التحديث ...";
-        SetBusy(true, "جارٍ التحقق من التحديث...");
+        if (_busy || string.IsNullOrEmpty(info.DownloadUrl)) return;
+        SetBusy(true, $"جارٍ تنزيل التحديث {info.Tag}...");
         try
         {
+            var progress = new Progress<double>(p => InstallBusyText.Text = $"جارٍ تنزيل التحديث {info.Tag}: {p * 100:F0}٪");
             string token = UpdateService.EffectiveToken(_cfg.GithubToken);
-            var info = await Task.Run(() => UpdateService.CheckForUpdateAsync(url, UpdateService.CurrentVersion, token));
-            if (info.Failed)
-            {
-                UpdateStatusText.Foreground = Res("Danger");
-                UpdateStatusText.Text = info.Error ?? "تعذر التحقق من التحديث.";
-                AddLog(LogKind.Error, info.Error ?? "تعذر التحقق من التحديث.");
-                ShowToast("تعذر التحقق من التحديث", ToastKind.Error);
-                return;
-            }
-            if (!info.Available)
-            {
-                UpdateStatusText.Foreground = Res("Emerald");
-                UpdateStatusText.Text = $"أنت على أحدث إصدار ({UpdateService.CurrentVersionLabel}). آخر إصدار على GitHub: {info.Tag}.";
-                AddLog(LogKind.Success, $"التحقق من التحديث: أنت على أحدث إصدار ({UpdateService.CurrentVersionLabel}).");
-                ShowToast("أنت على أحدث إصدار");
-                return;
-            }
-            if (string.IsNullOrEmpty(info.DownloadUrl))
-            {
-                UpdateStatusText.Foreground = Res("Warn");
-                UpdateStatusText.Text = $"يوجد إصدار أحدث ({info.Tag}) لكن ما فيه ملف تنزيل (.exe أو .zip) في الإصدار.";
-                AddLog(LogKind.Warn, $"إصدار أحدث {info.Tag} بدون ملف تحديث منشور.");
-                ShowToast("الإصدار الأحدث بدون ملف تحميل", ToastKind.Warn);
-                return;
-            }
-
-            UpdateStatusText.Foreground = Res("GoldBright");
-            UpdateStatusText.Text = $"يوجد إصدار جديد: {info.Tag} — جارٍ تنزيل {info.AssetName} ...";
-            AddLog(LogKind.Info, $"يوجد إصدار جديد {info.Tag}. جارٍ تنزيل {info.AssetName}...");
-            InstallBusyText.Text = "جارٍ تنزيل التحديث...";
-            var progress = new Progress<double>(p =>
-            {
-                UpdateStatusText.Text = $"جارٍ تنزيل التحديث {info.Tag}: {p * 100:F0}٪";
-            });
-            string downloaded = await Task.Run(() => UpdateService.DownloadUpdateAsync(info, UpdateService.EffectiveToken(_cfg.GithubToken), progress));
+            string downloaded = await Task.Run(() => UpdateService.DownloadUpdateAsync(info, token, progress));
             string newExe = UpdateService.ResolveExecutable(downloaded);
-            UpdateStatusText.Text = $"تم تنزيل {info.Tag} — جارٍ إعادة التشغيل وتثبيت التحديث...";
             AddLog(LogKind.Success, $"تم تنزيل التحديث {info.Tag}. سيُعاد تشغيل البرنامج بعد الإغلاق.");
             UpdateService.LaunchInstallerAndExit(newExe);
             Application.Current.Shutdown();
         }
         catch (Exception ex)
         {
-            UpdateStatusText.Foreground = Res("Danger");
-            UpdateStatusText.Text = $"فشل التحديث: {ex.Message}";
             AddLog(LogKind.Error, $"فشل التحديث: {ex.Message}");
             ShowToast("فشل التحديث — راجع السجل", ToastKind.Error);
-        }
-        finally
-        {
             SetBusy(false, "");
         }
     }
@@ -638,7 +582,6 @@ public partial class MainWindow : Window
         ModsBtn.IsEnabled = !busy;
         VodkaLauncherBtn.IsEnabled = !busy;
         PathsBtn.IsEnabled = !busy;
-        CheckUpdateBtn.IsEnabled = !busy;
 
         var rotate = (RotateTransform)InstallSpinner.RenderTransform;
         if (busy)
