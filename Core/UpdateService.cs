@@ -80,15 +80,24 @@ public static class UpdateService
         return null;
     }
 
-    private static HttpClient MakeClient()
+    private static HttpClient MakeClient(string? token = null)
     {
         var c = new HttpClient { Timeout = TimeSpan.FromSeconds(25) };
         c.DefaultRequestHeaders.UserAgent.ParseAdd("GTA6-Saudi-Arabic-Launcher/" + CurrentVersionLabel);
         c.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+        if (!string.IsNullOrWhiteSpace(token))
+        {
+            c.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token.Trim());
+            c.DefaultRequestHeaders.Add("X-GitHub-Api-Version", "2022-11-28");
+        }
         return c;
     }
 
-    public static async Task<UpdateInfo> CheckForUpdateAsync(string repoUrl, Version? currentOverride = null, CancellationToken ct = default)
+    public static async Task<UpdateInfo> CheckForUpdateAsync(
+        string repoUrl,
+        Version? currentOverride = null,
+        string? token = null,
+        CancellationToken ct = default)
     {
         var current = currentOverride ?? CurrentVersion;
         if (!TryParseRepo(repoUrl, out string owner, out string repo))
@@ -96,11 +105,16 @@ public static class UpdateService
 
         try
         {
-            using var http = MakeClient();
+            using var http = MakeClient(token);
             string api = $"https://api.github.com/repos/{owner}/{repo}/releases/latest";
             using var resp = await http.GetAsync(api, ct).ConfigureAwait(false);
             if (resp.StatusCode == System.Net.HttpStatusCode.NotFound)
-                return new UpdateInfo { Current = current, Error = $"ما لقيت أي إصدار منشور في {owner}/{repo}." };
+            {
+                string hint = string.IsNullOrWhiteSpace(token)
+                    ? " إذا كان المستودع خاصاً أضف توكن GitHub."
+                    : " تأكد أن التوكن يملك صلاحية قراءة المستودع.";
+                return new UpdateInfo { Current = current, Error = $"ما لقيت أي إصدار منشور في {owner}/{repo}.{hint}" };
+            }
             if (!resp.IsSuccessStatusCode)
                 return new UpdateInfo { Current = current, Error = $"GitHub رجع خطأ {(int)resp.StatusCode}." };
 
@@ -200,7 +214,11 @@ public static class UpdateService
         return bare.Success ? "sha256:" + bare.Groups[1].Value.ToLowerInvariant() : null;
     }
 
-    public static async Task<string> DownloadUpdateAsync(UpdateInfo info, IProgress<double>? progress = null, CancellationToken ct = default)
+    public static async Task<string> DownloadUpdateAsync(
+        UpdateInfo info,
+        string? token = null,
+        IProgress<double>? progress = null,
+        CancellationToken ct = default)
     {
         if (string.IsNullOrEmpty(info.DownloadUrl))
             throw new InvalidOperationException("الإصدار الجديد ما فيه ملف تحديث (.exe أو .zip) مناسب.");
@@ -211,7 +229,7 @@ public static class UpdateService
         if (string.IsNullOrWhiteSpace(fileName)) fileName = "update.bin";
         string dest = Path.Combine(dir, fileName);
 
-        using (var http = MakeClient())
+        using (var http = MakeClient(token))
         using (var resp = await http.GetAsync(info.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
         {
             resp.EnsureSuccessStatusCode();

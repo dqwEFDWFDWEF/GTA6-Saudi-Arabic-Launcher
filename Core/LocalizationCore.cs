@@ -17,6 +17,7 @@ public sealed class Settings
     public bool Enabled { get; set; } = true;
     public bool SubtitlesOnly { get; set; } = false;
     public string GithubRepoUrl { get; set; } = UpdateService.DefaultRepoUrl;
+    public string GithubToken { get; set; } = "";
 }
 
 public readonly record struct FontOption(string Key, string Label, string File);
@@ -81,6 +82,7 @@ public static class LocalizationCore
                     cfg.GithubRepoUrl = string.IsNullOrWhiteSpace(s.GithubRepoUrl)
                         ? UpdateService.DefaultRepoUrl
                         : s.GithubRepoUrl.Trim();
+                    cfg.GithubToken = s.GithubToken?.Trim() ?? "";
                 }
             }
         }

@@ -91,9 +91,10 @@ dotnet publish GTA6SaudiLauncher.csproj -c Release -o publish
 المستودع الافتراضي المدمج في اللانشر:
 `https://github.com/dqwEFDWFDWEF/GTA6-Saudi-Arabic-Launcher`
 
+- المستودع **خاص (Private)**؛ لازم توكن GitHub في خانة «توكن GitHub» داخل اللانشر (صلاحية قراءة Releases/Contents تكفي، ويُحفظ محلياً في `settings.json`). يتطلب GitHub API توكن لأي مستودع خاص.
 - عند فتح اللانشر يفحص تلقائياً أحدث إصدار (Release) على GitHub ويقارن رقمه مع إصدار البرنامج الحالي (`2.0.0`).
 - زر **«التحقق من التحديث»** ينزّل ملف التحديث (`.exe` أو `.zip`)، يتحقق من بصمة `SHA-256` (من `digest` حق GitHub أو من ملف `SHA256SUMS.txt` المرفق)، يفحص ترويسة `MZ`، ثم يستبدل الـ exe ويعيد تشغيل البرنامج.
-- لفحص التحديث من سطر الأوامر:
+- لفحص التحديث من سطر الأوامر (مرّر التوكن عبر متغير البيئة `GITHUB_TOKEN`):
   ```
   GTA6-Saudi-Arabic-Launcher.exe --check-update https://github.com/dqwEFDWFDWEF/GTA6-Saudi-Arabic-Launcher
   ```

@@ -293,6 +293,21 @@
                                     </Button>
                                 </Grid>
 
+                                <Grid Margin="0,6,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="توكن GitHub" FontSize="10.5" Foreground="{StaticResource Text3}" VerticalAlignment="Center"/>
+                                    <PasswordBox x:Name="GithubTokenBox" Grid.Column="2" Style="{StaticResource ModernPasswordBox}"
+                                                 FlowDirection="LeftToRight"
+                                                 AutomationProperties.Name="توكن GitHub"
+                                                 ToolTip="توكن GitHub للمستودع الخاص (صلاحية قراءة Releases تكفي)"
+                                                 PasswordChanged="GithubTokenBox_PasswordChanged"
+                                                 LostFocus="GithubTokenBox_LostFocus" KeyDown="GithubTokenBox_KeyDown"/>
+                                </Grid>
+
                                 <TextBlock x:Name="UpdateStatusText" Text="ضع رابط مستودع GitHub ثم اضغط «التحقق من التحديث»."
                                            FontSize="10.5" Foreground="{StaticResource Text3}" Margin="0,7,0,0" TextWrapping="Wrap"/>
                             </StackPanel>

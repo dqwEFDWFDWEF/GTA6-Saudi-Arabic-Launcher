@@ -52,6 +52,7 @@ public partial class MainWindow : Window
         _cfg.Enabled = loaded.Enabled;
         _cfg.SubtitlesOnly = loaded.SubtitlesOnly;
         _cfg.GithubRepoUrl = loaded.GithubRepoUrl;
+        _cfg.GithubToken = loaded.GithubToken;
 
         LocalizationCore.AutoDetect(_cfg, out bool gameFound, out bool vodkaFound);
 
@@ -64,6 +65,7 @@ public partial class MainWindow : Window
         GameBox.Text = _cfg.GameDir;
         VodkaBox.Text = _cfg.VodkaDir;
         GithubUrlBox.Text = _cfg.GithubRepoUrl;
+        GithubTokenBox.Password = _cfg.GithubToken;
         UpdateVersionText.Text = $"الإصدار الحالي: {UpdateService.CurrentVersionLabel}";
 
         _pendingExpandPaths = !gameFound || !vodkaFound ||
@@ -99,7 +101,7 @@ public partial class MainWindow : Window
         if (_busy || !UpdateService.TryParseRepo(url, out string owner, out string repo)) return;
         try
         {
-            var info = await UpdateService.CheckForUpdateAsync(url, UpdateService.CurrentVersion);
+            var info = await UpdateService.CheckForUpdateAsync(url, UpdateService.CurrentVersion, _cfg.GithubToken);
             if (info.Failed || _busy) return;
             if (!info.Available)
             {
@@ -178,6 +180,7 @@ public partial class MainWindow : Window
             _cfg.Enabled = EnabledToggle.IsChecked == true;
             _cfg.SubtitlesOnly = SubsToggle.IsChecked == true;
             _cfg.GithubRepoUrl = GithubUrlBox.Text.Trim();
+            _cfg.GithubToken = GithubTokenBox.Password.Trim();
             LocalizationCore.SaveSettings(_cfg);
         }
         catch (Exception e)
@@ -230,6 +233,26 @@ public partial class MainWindow : Window
         e.Handled = true;
     }
 
+    private void GithubTokenBox_PasswordChanged(object sender, RoutedEventArgs e)
+    {
+        if (_initializing) return;
+        SaveSettings();
+    }
+
+    private void GithubTokenBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (_initializing) return;
+        SaveSettings();
+    }
+
+    private void GithubTokenBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        SaveSettings();
+        Keyboard.ClearFocus();
+        e.Handled = true;
+    }
+
     private async void CheckUpdateBtn_Click(object sender, RoutedEventArgs e)
     {
         if (_busy) return;
@@ -248,7 +271,7 @@ public partial class MainWindow : Window
         SetBusy(true, "جارٍ التحقق من التحديث...");
         try
         {
-            var info = await Task.Run(() => UpdateService.CheckForUpdateAsync(url, UpdateService.CurrentVersion));
+            var info = await Task.Run(() => UpdateService.CheckForUpdateAsync(url, UpdateService.CurrentVersion, _cfg.GithubToken));
             if (info.Failed)
             {
                 UpdateStatusText.Foreground = Res("Danger");
@@ -282,7 +305,7 @@ public partial class MainWindow : Window
             {
                 UpdateStatusText.Text = $"جارٍ تنزيل التحديث {info.Tag}: {p * 100:F0}٪";
             });
-            string downloaded = await Task.Run(() => UpdateService.DownloadUpdateAsync(info, progress));
+            string downloaded = await Task.Run(() => UpdateService.DownloadUpdateAsync(info, _cfg.GithubToken, progress));
             string newExe = UpdateService.ResolveExecutable(downloaded);
             UpdateStatusText.Text = $"تم تنزيل {info.Tag} — جارٍ إعادة التشغيل وتثبيت التحديث...";
             AddLog(LogKind.Success, $"تم تنزيل التحديث {info.Tag}. سيُعاد تشغيل البرنامج بعد الإغلاق.");

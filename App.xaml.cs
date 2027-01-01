@@ -20,7 +20,8 @@ public partial class App : Application
 
         if (e.Args.Length > 1 && e.Args[0].Equals("--check-update", StringComparison.OrdinalIgnoreCase))
         {
-            var info = UpdateService.CheckForUpdateAsync(e.Args[1]).GetAwaiter().GetResult();
+            string? token = Environment.GetEnvironmentVariable("GITHUB_TOKEN") ?? Environment.GetEnvironmentVariable("GH_TOKEN");
+            var info = UpdateService.CheckForUpdateAsync(e.Args[1], token: token).GetAwaiter().GetResult();
             string line = info.Failed
                 ? "ERROR " + info.Error
                 : $"OK current={info.Current} latest={info.Latest} available={info.Available} tag={info.Tag} asset={info.AssetName}";
