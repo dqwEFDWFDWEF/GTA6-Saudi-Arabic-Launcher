@@ -5,11 +5,11 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>GTA6-Saudi-Arabic-Launcher</AssemblyName>
-    <RootNamespace>Gta6SaudiLauncher</RootNamespace>
+    <AssemblyName>DaleelHub</AssemblyName>
+    <RootNamespace>DaleelHub</RootNamespace>
     <ApplicationTitle>دَليل — Daleel Hub</ApplicationTitle>
     <ApplicationIcon>Assets\daleel.ico</ApplicationIcon>
-    <Version>2.0.1</Version>
+    <Version>2.1.4</Version>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
@@ -29,9 +29,13 @@
     <EmbeddedResource Include="Assets\translations.tsv" />
     <EmbeddedResource Include="Assets\CREDITS.txt" />
     <EmbeddedResource Include="Assets\ar_font_*.bin" />
+    <EmbeddedResource Include="Assets\local_radio.asi" />
+    <EmbeddedResource Include="Assets\local_radio_LICENSE.txt" />
+    <EmbeddedResource Include="Assets\logo-daleel-icon.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\Fonts\*.ttf" />
     <Resource Include="Assets\daleel.ico" />
+    <Resource Include="Assets\logo-daleel-icon.png" />
   </ItemGroup>
 </Project>

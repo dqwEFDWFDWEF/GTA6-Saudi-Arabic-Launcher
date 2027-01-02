@@ -7,12 +7,14 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 
-namespace Gta6SaudiLauncher.Core;
+namespace DaleelHub.Core;
 
 public sealed class Settings
 {
     public string GameDir { get; set; } = "";
     public string VodkaDir { get; set; } = "";
+    public string SuspectDir { get; set; } = "";
+    public string Launcher { get; set; } = "vodka";
     public string Font { get; set; } = "ibm_plex";
     public bool Enabled { get; set; } = true;
     public bool SubtitlesOnly { get; set; } = false;
@@ -41,6 +43,7 @@ public readonly record struct FontOption(string Key, string Label, string File);
 
 public sealed class StatusSnapshot
 {
+    /// <summary>Installed in the launcher currently selected in <see cref="Settings.Launcher"/>.</summary>
     public bool Installed { get; init; }
     public bool Enabled { get; init; }
     public bool SubtitlesOnly { get; init; }
@@ -51,6 +54,10 @@ public sealed class StatusSnapshot
     public double CoveragePercent { get; init; }
     public bool GameReady { get; init; }
     public bool VodkaReady { get; init; }
+    public bool SuspectReady { get; init; }
+    public bool VodkaInstalled { get; init; }
+    public bool SuspectInstalled { get; init; }
+    public string Launcher { get; init; } = "vodka";
 }
 
 public static class LocalizationCore
@@ -61,8 +68,7 @@ public static class LocalizationCore
     public const string FontsRelDir = @"arabic_data\saudi\fonts";
     public const int ExpectedStringCount = 575038;
 
-    public static readonly string SettingsDir =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Gta6SaudiLauncher");
+    public static readonly string SettingsDir = AppDataPaths.Root;
     public static readonly string SettingsPath = Path.Combine(SettingsDir, "settings.json");
     public static readonly string CustomPackPath = Path.Combine(SettingsDir, "custom_pack.bin");
 
@@ -93,6 +99,8 @@ public static class LocalizationCore
                 {
                     cfg.GameDir = s.GameDir ?? "";
                     cfg.VodkaDir = s.VodkaDir ?? "";
+                    cfg.SuspectDir = s.SuspectDir ?? "";
+                    cfg.Launcher = string.Equals(s.Launcher, "suspect", StringComparison.OrdinalIgnoreCase) ? "suspect" : "vodka";
                     cfg.Font = s.Font ?? "ibm_plex";
                     cfg.Enabled = s.Enabled;
                     cfg.SubtitlesOnly = s.SubtitlesOnly;
@@ -120,8 +128,8 @@ public static class LocalizationCore
         File.Move(tmp, SettingsPath, overwrite: true);
     }
 
-    /// <summary>Fills empty GameDir / VodkaDir from known locations. Returns which ones were found.</summary>
-    public static void AutoDetect(Settings cfg, out bool gameFound, out bool vodkaFound)
+    /// <summary>Fills empty GameDir / VodkaDir / SuspectDir from known locations. Returns which ones were found.</summary>
+    public static void AutoDetect(Settings cfg, out bool gameFound, out bool vodkaFound, out bool suspectFound)
     {
         if (string.IsNullOrWhiteSpace(cfg.GameDir))
         {
@@ -143,9 +151,106 @@ public static class LocalizationCore
             if (string.IsNullOrEmpty(cfg.VodkaDir)) cfg.VodkaDir = FindFolder("vodka.exe", local, 3);
         }
 
+        if (string.IsNullOrWhiteSpace(cfg.SuspectDir))
+        {
+            string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string[] candidates = { Path.Combine(local, "Suspect"), @"C:\Suspect", @"D:\Suspect" };
+            cfg.SuspectDir = candidates.FirstOrDefault(IsSuspectDir) ?? "";
+        }
+
         gameFound = !string.IsNullOrEmpty(cfg.GameDir);
         vodkaFound = !string.IsNullOrEmpty(cfg.VodkaDir);
+        suspectFound = !string.IsNullOrEmpty(cfg.SuspectDir) && IsSuspectDir(cfg.SuspectDir);
     }
+
+    // ===== Suspect discovery =====
+
+    public static readonly string[] SuspectEngineNames = { "suspect-classic.exe", "victory-suspect.exe" };
+
+    /// <summary>True when a Suspect root (contains versions\v*\suspect-classic.exe) is present.</summary>
+    public static bool IsSuspectDir(string? dir)
+    {
+        if (string.IsNullOrWhiteSpace(dir)) return false;
+        try
+        {
+            string versions = Path.Combine(dir.Trim(), "versions");
+            if (!Directory.Exists(versions)) return false;
+            foreach (string v in Directory.EnumerateDirectories(versions, "v*"))
+            {
+                foreach (string name in SuspectEngineNames)
+                    if (File.Exists(Path.Combine(v, name))) return true;
+            }
+        }
+        catch { }
+        return false;
+    }
+
+    /// <summary>Picks the newest installed Suspect version folder and its engine executable.</summary>
+    public static string FindSuspectVersionDir(string suspectRoot, out string exePath, out string version)
+    {
+        exePath = "";
+        version = "";
+        if (string.IsNullOrWhiteSpace(suspectRoot)) return "";
+        string versions = Path.Combine(suspectRoot.Trim(), "versions");
+        if (!Directory.Exists(versions)) return "";
+
+        var hits = new List<(string Dir, string Exe, string Tag, Version Ver)>();
+        try
+        {
+            foreach (string v in Directory.EnumerateDirectories(versions, "v*"))
+            {
+                foreach (string name in SuspectEngineNames)
+                {
+                    string exe = Path.Combine(v, name);
+                    if (!File.Exists(exe)) continue;
+                    string tag = Path.GetFileName(v);
+                    Version.TryParse(tag.TrimStart('v', 'V'), out var ver);
+                    hits.Add((v, exe, tag, ver ?? new Version(0, 0)));
+                    break;
+                }
+            }
+        }
+        catch { }
+
+        if (hits.Count == 0) return "";
+        var best = hits.OrderByDescending(h => h.Ver).ThenByDescending(h => h.Tag, StringComparer.OrdinalIgnoreCase).First();
+        exePath = best.Exe;
+        version = best.Tag;
+        return best.Dir;
+    }
+
+    /// <summary>Reads [meta] console from data\suspect.toml; only series-s / series-x are valid.</summary>
+    public static string GetSuspectConsole(string suspectRoot)
+    {
+        try
+        {
+            string toml = Path.Combine(suspectRoot.Trim(), "data", "suspect.toml");
+            if (File.Exists(toml))
+            {
+                string section = "";
+                foreach (string raw in File.ReadLines(toml))
+                {
+                    string line = raw.Trim();
+                    if (line.StartsWith('[') && line.EndsWith(']'))
+                    {
+                        section = line[1..^1].Trim().ToLowerInvariant();
+                        continue;
+                    }
+                    if (section != "meta") continue;
+                    int eq = line.IndexOf('=');
+                    if (eq < 0) continue;
+                    if (!line[..eq].Trim().Equals("console", StringComparison.OrdinalIgnoreCase)) continue;
+                    string val = line[(eq + 1)..].Trim().Trim('"', '\'');
+                    if (val.Equals("series-s", StringComparison.OrdinalIgnoreCase) || val.Equals("series-x", StringComparison.OrdinalIgnoreCase))
+                        return val.ToLowerInvariant();
+                }
+            }
+        }
+        catch { }
+        return "series-s";
+    }
+
+    public static bool IsSuspectReady(string? suspectDir) => IsSuspectDir(suspectDir);
 
     public static string FindFolder(string exe, string root, int depth)
     {
@@ -170,12 +275,23 @@ public static class LocalizationCore
         return "";
     }
 
-    public static bool IsInstalled(string vodkaDir)
+    public static bool IsInstalled(string vodkaDir) => IsInstalledIn(vodkaDir);
+
+    /// <summary>Checks a launcher root (VODKA or Suspect) for the Arabic mod files inside its mods folder.</summary>
+    public static bool IsInstalledIn(string? launcherDir)
     {
-        if (string.IsNullOrWhiteSpace(vodkaDir)) return false;
-        string mods = Path.Combine(vodkaDir.Trim(), "mods");
+        if (string.IsNullOrWhiteSpace(launcherDir)) return false;
+        string mods = Path.Combine(launcherDir.Trim(), "mods");
         return File.Exists(Path.Combine(mods, ModDllName)) && File.Exists(Path.Combine(mods, PackRelPath));
     }
+
+    public static bool IsVodkaReady(string? vodkaDir) =>
+        !string.IsNullOrWhiteSpace(vodkaDir) && File.Exists(Path.Combine(vodkaDir.Trim(), "vodka.exe"));
+
+    public static string ActiveModsDir(Settings cfg) =>
+        string.Equals(cfg.Launcher, "suspect", StringComparison.OrdinalIgnoreCase)
+            ? Path.Combine(cfg.SuspectDir.Trim(), "mods")
+            : Path.Combine(cfg.VodkaDir.Trim(), "mods");
 
     private static byte[]? _cachedPack;
     private static string _cachedSource = "غير موجودة";
@@ -234,9 +350,14 @@ public static class LocalizationCore
     {
         var pack = TryLoadPackBytes(out string source);
         int count = pack != null ? CountLar1(pack) : 0;
+        bool suspect = string.Equals(cfg.Launcher, "suspect", StringComparison.OrdinalIgnoreCase);
+        bool vodkaReady = !string.IsNullOrWhiteSpace(cfg.VodkaDir) && File.Exists(Path.Combine(cfg.VodkaDir.Trim(), "vodka.exe"));
+        bool suspectReady = IsSuspectDir(cfg.SuspectDir);
+        bool vodkaInstalled = IsInstalledIn(cfg.VodkaDir);
+        bool suspectInstalled = IsInstalledIn(cfg.SuspectDir);
         return new StatusSnapshot
         {
-            Installed = IsInstalled(cfg.VodkaDir),
+            Installed = suspect ? suspectInstalled : vodkaInstalled,
             Enabled = cfg.Enabled,
             SubtitlesOnly = cfg.SubtitlesOnly,
             Pack = pack,
@@ -245,14 +366,18 @@ public static class LocalizationCore
             PackSizeMb = pack != null ? pack.Length / 1024.0 / 1024.0 : 0,
             CoveragePercent = pack != null ? count * 100.0 / ExpectedStringCount : 0,
             GameReady = !string.IsNullOrWhiteSpace(cfg.GameDir) && File.Exists(Path.Combine(cfg.GameDir, "game_scarlett_master.exe")),
-            VodkaReady = !string.IsNullOrWhiteSpace(cfg.VodkaDir) && File.Exists(Path.Combine(cfg.VodkaDir, "vodka.exe")),
+            VodkaReady = vodkaReady,
+            SuspectReady = suspectReady,
+            VodkaInstalled = vodkaInstalled,
+            SuspectInstalled = suspectInstalled,
+            Launcher = suspect ? "suspect" : "vodka",
         };
     }
 
     public static byte[] Resource(string name)
     {
         var asm = typeof(LocalizationCore).Assembly;
-        string full = $"Gta6SaudiLauncher.Assets.{name}";
+        string full = $"DaleelHub.Assets.{name}";
         using var s = asm.GetManifestResourceStream(full)
             ?? throw new Exception($"المورد غير موجود: {full}");
         using var ms = new MemoryStream();
@@ -262,12 +387,20 @@ public static class LocalizationCore
 
     public static string ResourceText(string name) => Encoding.UTF8.GetString(Resource(name));
 
-    public static string Validate(string game, string vodka)
+    public static string Validate(Settings cfg)
     {
-        if (!File.Exists(Path.Combine(game, "game_scarlett_master.exe")))
+        if (string.IsNullOrWhiteSpace(cfg.GameDir) || !File.Exists(Path.Combine(cfg.GameDir, "game_scarlett_master.exe")))
             return "مسار اللعبة غير صحيح: لازم يكون فيه game_scarlett_master.exe";
-        if (!File.Exists(Path.Combine(vodka, "vodka.exe")))
-            return "مسار VODKA غير صحيح: لازم يكون فيه vodka.exe";
+        if (string.Equals(cfg.Launcher, "suspect", StringComparison.OrdinalIgnoreCase))
+        {
+            if (!IsSuspectDir(cfg.SuspectDir))
+                return "مسار Suspect غير صحيح: لازم يحتوي versions\\v*\\suspect-classic.exe";
+        }
+        else
+        {
+            if (string.IsNullOrWhiteSpace(cfg.VodkaDir) || !File.Exists(Path.Combine(cfg.VodkaDir.Trim(), "vodka.exe")))
+                return "مسار VODKA غير صحيح: لازم يكون فيه vodka.exe";
+        }
         return "";
     }
 
@@ -282,22 +415,29 @@ public static class LocalizationCore
             {
                 case "--game" when i + 1 < args.Length: s.GameDir = args[++i]; break;
                 case "--vodka" when i + 1 < args.Length: s.VodkaDir = args[++i]; break;
+                case "--suspect" when i + 1 < args.Length: s.SuspectDir = args[++i]; break;
+                case "--launcher" when i + 1 < args.Length:
+                    s.Launcher = args[++i].Equals("suspect", StringComparison.OrdinalIgnoreCase) ? "suspect" : "vodka";
+                    break;
                 case "--font" when i + 1 < args.Length: s.Font = args[++i]; break;
                 case "--subs-only": s.SubtitlesOnly = true; break;
                 case "--off": s.Enabled = false; break;
             }
         }
+        AutoDetect(s, out _, out _, out _);
         if (string.IsNullOrWhiteSpace(s.GameDir)) s.GameDir = @"C:\GTA6.Xbox.v1.0.2.1-CYBERLEEK\GTA6.Xbox.v1.0.2.1-CYBERLEEK";
         if (string.IsNullOrWhiteSpace(s.VodkaDir)) s.VodkaDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VODKA");
         if (!Fonts.Any(f => f.Key == s.Font)) s.Font = "ibm_plex";
         Directory.CreateDirectory(SettingsDir);
         File.WriteAllText(SettingsPath, JsonSerializer.Serialize(s, new JsonSerializerOptions { WriteIndented = true }));
-        string err = Validate(s.GameDir, s.VodkaDir);
+        string err = Validate(s);
         if (err.Length > 0) { Console.Error.WriteLine(err); return 1; }
         try
         {
             var pack = TryLoadPackBytes(out _) ?? throw new Exception("لم يتم العثور على حزمة الترجمة ar_strings_packed.bin");
-            InstallCore(s.VodkaDir, s.Font, s.Enabled, s.SubtitlesOnly, pack, m => Console.WriteLine(m));
+            bool suspect = string.Equals(s.Launcher, "suspect", StringComparison.OrdinalIgnoreCase);
+            string modsDir = suspect ? Path.Combine(s.SuspectDir.Trim(), "mods") : Path.Combine(s.VodkaDir.Trim(), "mods");
+            InstallCore(modsDir, s.Font, s.Enabled, s.SubtitlesOnly, pack, m => Console.WriteLine(m), suspect ? "Suspect" : "VODKA");
             return 0;
         }
         catch (Exception e) { Console.Error.WriteLine(e.Message); return 1; }
@@ -305,10 +445,12 @@ public static class LocalizationCore
 
     // ===== Operations =====
 
-    public static void InstallCore(string vodkaDir, string fontKey, bool enabled, bool subtitlesOnly, byte[] pack, Action<string> log)
+    /// <summary>Installs the Arabic mod into any launcher's mods folder (modsDir is the ...\mods directory itself).</summary>
+    public static void InstallCore(string modsDir, string fontKey, bool enabled, bool subtitlesOnly, byte[] pack, Action<string> log,
+        string launcherName = "VODKA")
     {
         var font = FontByKey(fontKey);
-        string mods = Path.Combine(vodkaDir, "mods");
+        string mods = modsDir;
         string saudi = Path.Combine(mods, "arabic_data", "saudi");
         string fonts = Path.Combine(saudi, "fonts");
         Directory.CreateDirectory(fonts);
@@ -329,14 +471,30 @@ public static class LocalizationCore
             "font_path = arabic_data/saudi/fonts/" + font.File + "\n";
         File.WriteAllText(Path.Combine(mods, ModIniName), ini, new UTF8Encoding(false));
 
-        log("تم تثبيت التعريب كمود داخل VODKA (مجلد mods).");
+        log($"تم تثبيت التعريب كمود داخل {launcherName} (مجلد mods).");
         log($"الخط: {font.Label}  |  عدد النصوص: {CountLar1(pack):N0}  |  حجم الحزمة: {pack.Length / 1024.0 / 1024.0:F1} MB");
         if (subtitlesOnly) log("وضع \"الحوارات فقط\" مفعّل.");
-        log("المود مسجّل الآن في لانشر VODKA: افتح vodka-launcher.exe > Mods وستجده ضمن Native mods.");
-        log("شغّل اللعبة من VODKA (أو من زر التشغيل هنا) مع تفعيل Native mods.");
+        if (launcherName == "VODKA")
+        {
+            log("المود مسجّل الآن في لانشر VODKA: افتح vodka-launcher.exe > Mods وستجده ضمن Native mods.");
+            log("شغّل اللعبة من VODKA (أو من زر التشغيل هنا) مع تفعيل Native mods.");
+        }
+        else
+        {
+            log($"المود جاهز في مجلد mods الخاص بـ {launcherName}: {mods}");
+            log("شغّل اللعبة من Suspect (أو من زر التشغيل هنا) وسيُحمَّل التعريب تلقائياً.");
+        }
     }
 
-    public static Process? Launch(string vodkaDir, string gameDir, string fontKey, bool withArabic, Action<string> log)
+    /// <summary>Launches the game through the launcher selected in settings (VODKA or Suspect).</summary>
+    public static Process? Launch(Settings cfg, string fontKey, bool withArabic, Action<string> log)
+    {
+        if (string.Equals(cfg.Launcher, "suspect", StringComparison.OrdinalIgnoreCase))
+            return LaunchSuspect(cfg, withArabic, log);
+        return LaunchVodka(cfg.VodkaDir, cfg.GameDir, fontKey, withArabic, log);
+    }
+
+    public static Process? LaunchVodka(string vodkaDir, string gameDir, string fontKey, bool withArabic, Action<string> log)
     {
         string exe = Path.Combine(vodkaDir, "vodka.exe");
         string gameExe = Path.Combine(gameDir, "game_scarlett_master.exe");
@@ -347,9 +505,9 @@ public static class LocalizationCore
             WorkingDirectory = vodkaDir,
             UseShellExecute = false,
         };
-        psi.Environment["LARP_GAME_LANGUAGE"] = "en-US";
         if (withArabic)
         {
+            psi.Environment.Remove("LARP_GAME_LANGUAGE");
             psi.Environment["VODKA_ARABIC_TARGET_LANG"] = "all";
             psi.Environment["VODKA_ARABIC_FONT"] = FontByKey(fontKey).Key;
             psi.Environment.Remove("LARP_NO_MODS");
@@ -357,6 +515,7 @@ public static class LocalizationCore
         }
         else
         {
+            psi.Environment["LARP_GAME_LANGUAGE"] = "en-US";
             psi.Environment["LARP_NO_MODS"] = "1";
             log("تشغيل اللعبة بدون تعريب...");
         }
@@ -373,6 +532,80 @@ public static class LocalizationCore
         }
     }
 
+    /// <summary>
+    /// Suspect launch contract (toml_start.rs): run &lt;game_exe&gt; --execute --console &lt;series-s|series-x&gt;
+    /// --config &lt;data\suspect.toml&gt; --progress-file &lt;logs\first-build.json&gt; -- with SUSPECT_CACHE_DIR /
+    /// SUSPECT_DATA_DIR / SUSPECT_MODS_DIR (or the no-mods set for a clean launch).
+    /// </summary>
+    public static Process? LaunchSuspect(Settings cfg, bool withArabic, Action<string> log)
+    {
+        string root = cfg.SuspectDir.Trim();
+        string versionDir = FindSuspectVersionDir(root, out string exe, out string version);
+        if (versionDir.Length == 0)
+        {
+            log("فشل التشغيل: لم يتم العثور على suspect-classic.exe داخل مجلد Suspect.");
+            return null;
+        }
+
+        string gameExe = Path.Combine(cfg.GameDir, "game_scarlett_master.exe");
+        string dataDir = Path.Combine(root, "data");
+        string logsDir = Path.Combine(root, "logs");
+        string modsDir = Path.Combine(root, "mods");
+        string cacheDir = Path.Combine(root, "suspect-cache-2");
+        try
+        {
+            Directory.CreateDirectory(logsDir);
+            Directory.CreateDirectory(dataDir);
+            Directory.CreateDirectory(modsDir);
+        }
+        catch { }
+
+        string config = Path.Combine(dataDir, "suspect.toml");
+        string progress = Path.Combine(logsDir, "first-build.json");
+        string console = GetSuspectConsole(root);
+
+        string arguments =
+            $"run \"{gameExe}\" --execute --console {console} --config \"{config}\" --progress-file \"{progress}\" --";
+        var psi = new ProcessStartInfo
+        {
+            FileName = exe,
+            Arguments = arguments,
+            WorkingDirectory = versionDir,
+            UseShellExecute = false,
+        };
+        psi.Environment["SUSPECT_CACHE_DIR"] = cacheDir;
+        psi.Environment["SUSPECT_DATA_DIR"] = dataDir;
+
+        if (withArabic)
+        {
+            psi.Environment["SUSPECT_MODS_DIR"] = modsDir;
+            psi.Environment.Remove("SUSPECT_NO_MODS");
+            psi.Environment.Remove("VISE_XINPUT_NO_BOOTSTRAP");
+            psi.Environment.Remove("VISE_DISABLE_BOOTSTRAP");
+            log($"تشغيل اللعبة مع التعريب عبر Suspect {version}...");
+        }
+        else
+        {
+            psi.Environment.Remove("SUSPECT_MODS_DIR");
+            psi.Environment["SUSPECT_NO_MODS"] = "1";
+            psi.Environment["VISE_XINPUT_NO_BOOTSTRAP"] = "1";
+            psi.Environment["VISE_DISABLE_BOOTSTRAP"] = "1";
+            log($"تشغيل اللعبة بدون تعريب عبر Suspect {version}...");
+        }
+
+        try
+        {
+            var p = Process.Start(psi);
+            log(p == null ? "تعذر تشغيل Suspect." : $"تم تشغيل Suspect {version} (كونسول {console}).");
+            return p;
+        }
+        catch (Exception e)
+        {
+            log($"فشل التشغيل عبر Suspect: {e.Message}");
+            return null;
+        }
+    }
+
     public static void OpenTranslationFolder()
     {
         string dir = Path.Combine(ExeDir, "Translation");
@@ -381,9 +614,10 @@ public static class LocalizationCore
         Process.Start(new ProcessStartInfo(dir) { UseShellExecute = true });
     }
 
-    public static void OpenModsFolder(string vodkaDir)
+    /// <summary>Opens &lt;launcherDir&gt;\mods (launcherDir is the VODKA or Suspect root).</summary>
+    public static void OpenModsFolder(string launcherDir)
     {
-        string mods = Path.Combine(vodkaDir.Trim(), "mods");
+        string mods = Path.Combine(launcherDir.Trim(), "mods");
         if (!Directory.Exists(mods)) Directory.CreateDirectory(mods);
         Process.Start(new ProcessStartInfo(mods) { UseShellExecute = true });
     }

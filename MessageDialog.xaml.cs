@@ -1,7 +1,7 @@
 using System.Windows;
 using System.Windows.Media;
 
-namespace Gta6SaudiLauncher;
+namespace DaleelHub;
 
 public partial class MessageDialog : Window
 {

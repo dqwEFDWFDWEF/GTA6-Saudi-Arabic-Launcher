@@ -1,9 +1,9 @@
 using System;
 using System.Windows;
 using System.Windows.Input;
-using Gta6SaudiLauncher.Core;
+using DaleelHub.Core;
 
-namespace Gta6SaudiLauncher;
+namespace DaleelHub;
 
 public partial class CreditsWindow : Window
 {

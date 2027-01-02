@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace Gta6SaudiLauncher;
+namespace DaleelHub;
 
 /// <summary>Renders a live window's visual tree to a PNG (used for visual verification during development).</summary>
 internal static class ShotHelper

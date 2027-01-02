@@ -1,15 +1,15 @@
 ; Daleel Hub — Inno Setup 6 installer script.
 ; Build: "C:\Users\<you>\AppData\Local\Programs\Inno Setup 6\ISCC.exe" installer\DaleelHub.iss
-; The payload is the self-contained single-file publish (publish\GTA6-Saudi-Arabic-Launcher.exe).
+; The payload is the self-contained single-file publish (publish\DaleelHub.exe).
 ; Output lands in dist\Daleel-Hub-Setup-<version>.exe next to the repo root.
 
 #ifndef AppExe
-  #define AppExe "..\publish\GTA6-Saudi-Arabic-Launcher.exe"
+  #define AppExe "..\publish\DaleelHub.exe"
 #endif
 #define AppName "دَليل — Daleel Hub"
-#define AppVersion "2.0.1"
+#define AppVersion "2.1.4"
 #define AppPublisher "فريق دَليل"
-#define AppExeName "GTA6-Saudi-Arabic-Launcher.exe"
+#define AppExeName "DaleelHub.exe"
 
 [Setup]
 ; Fixed AppId so upgrades and uninstall find the same installation. Do not regenerate.
@@ -57,6 +57,17 @@ english.CreateDesktopIcon=Create a desktop shortcut
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checkedonce
+
+[InstallDelete]
+; Remove executables / shortcuts from the pre-DaleelHub branding so upgrades never leave two launchers.
+Type: files; Name: "{app}\GTA6-Saudi-Arabic-Launcher.exe"
+Type: files; Name: "{userdesktop}\GTA6-Saudi-Arabic-Launcher.lnk"
+Type: files; Name: "{userdesktop}\GTA6 Saudi Arabic Launcher.lnk"
+Type: filesandordirs; Name: "{userprograms}\GTA6-Saudi-Arabic-Launcher"
+Type: filesandordirs; Name: "{userprograms}\GTA6 Saudi Arabic Launcher"
+
+[UninstallDelete]
+Type: files; Name: "{app}\GTA6-Saudi-Arabic-Launcher.exe"
 
 [Files]
 Source: "{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion

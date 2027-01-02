@@ -1,6 +1,6 @@
-using Gta6SaudiLauncher.Infrastructure;
+using DaleelHub.Infrastructure;
 
-namespace Gta6SaudiLauncher.ViewModels;
+namespace DaleelHub.ViewModels;
 
 /// <summary>Shared view model for every "coming soon" tab; one view (PlaceholderView) renders them all.</summary>
 public sealed class PlaceholderViewModel : ObservableObject

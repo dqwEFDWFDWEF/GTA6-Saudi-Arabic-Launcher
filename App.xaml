@@ -1,8 +1,8 @@
-<Application x:Class="Gta6SaudiLauncher.App"
+<Application x:Class="DaleelHub.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:Gta6SaudiLauncher.ViewModels"
-             xmlns:views="clr-namespace:Gta6SaudiLauncher.Views"
+             xmlns:vm="clr-namespace:DaleelHub.ViewModels"
+             xmlns:views="clr-namespace:DaleelHub.Views"
              ShutdownMode="OnMainWindowClose">
     <Application.Resources>
         <ResourceDictionary>
@@ -16,6 +16,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:LocalizationViewModel}">
                 <views:LocalizationView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:RadioViewModel}">
+                <views:RadioView/>
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:PlaceholderViewModel}">
                 <views:PlaceholderView/>

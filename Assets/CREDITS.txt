@@ -19,6 +19,12 @@ Components used (open source, attribution preserved):
    psviethoa/gta6-text-lang (extracted from Xbox 1.0.2.1 text tables).
 4. RPF9 research (used to inspect the game package):
    0x000NULL/vicerpf and Ethan Aldrich's RPF9 format documentation.
+5. Local radio mod (local_radio.asi):
+   GTA6 Local Radio Mod by hech765 (github.com/hech765/GTA6-Local-Radio-Mod), MIT License.
+   Feeds custom stations into the game's radio wheel; license text in Assets/local_radio_LICENSE.txt.
+   Local patches: direct Xbox B (circle) / X (square) track skip, live station-folder
+   and local_radio.ini reload so playlist/settings edits apply without pressing F9.
+6. Radio downloads: yt-dlp (github.com/yt-dlp/yt-dlp, Unlicense) fetched on demand.
 
 The Saudi Arabic translation itself (Data/translations.tsv, 1,066 phrases covering
 33,500+ in-game string hashes) was written for this project.

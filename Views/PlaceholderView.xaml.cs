@@ -1,6 +1,6 @@
 using System.Windows.Controls;
 
-namespace Gta6SaudiLauncher.Views;
+namespace DaleelHub.Views;
 
 public partial class PlaceholderView : UserControl
 {

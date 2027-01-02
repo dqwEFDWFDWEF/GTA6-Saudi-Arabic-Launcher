@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Media;
 
-namespace Gta6SaudiLauncher;
+namespace DaleelHub;
 
 public enum LogKind
 {

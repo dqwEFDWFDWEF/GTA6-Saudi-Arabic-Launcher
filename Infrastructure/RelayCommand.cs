@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Input;
 
-namespace Gta6SaudiLauncher.Infrastructure;
+namespace DaleelHub.Infrastructure;
 
 public sealed class RelayCommand : ICommand
 {

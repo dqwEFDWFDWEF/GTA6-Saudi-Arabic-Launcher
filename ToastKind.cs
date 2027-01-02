@@ -1,4 +1,4 @@
-namespace Gta6SaudiLauncher;
+namespace DaleelHub;
 
 public enum ToastKind
 {

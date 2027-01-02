@@ -12,7 +12,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Gta6SaudiLauncher.Core;
+namespace DaleelHub.Core;
 
 public sealed class UpdateInfo
 {
@@ -95,7 +95,7 @@ public static class UpdateService
     private static HttpClient MakeClient(string? token = null)
     {
         var c = new HttpClient { Timeout = TimeSpan.FromSeconds(25) };
-        c.DefaultRequestHeaders.UserAgent.ParseAdd("GTA6-Saudi-Arabic-Launcher/" + CurrentVersionLabel);
+        c.DefaultRequestHeaders.UserAgent.ParseAdd("DaleelHub/" + CurrentVersionLabel);
         c.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         if (!string.IsNullOrWhiteSpace(token))
         {
@@ -254,8 +254,8 @@ public static class UpdateService
     {
         if (string.IsNullOrEmpty(info.DownloadUrl))
             throw new InvalidOperationException("الإصدار الجديد ما فيه ملف تحديث (.exe أو .zip) مناسب.");
-        Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "Gta6LauncherUpdate"));
-        string dir = Path.Combine(Path.GetTempPath(), "Gta6LauncherUpdate", DateTime.UtcNow.Ticks.ToString(CultureInfo.InvariantCulture));
+        Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "DaleelHubUpdate"));
+        string dir = Path.Combine(Path.GetTempPath(), "DaleelHubUpdate", DateTime.UtcNow.Ticks.ToString(CultureInfo.InvariantCulture));
         Directory.CreateDirectory(dir);
         string fileName = Path.GetFileName(new Uri(info.DownloadUrl).LocalPath);
         if (string.IsNullOrWhiteSpace(fileName)) fileName = "update.bin";
@@ -331,7 +331,7 @@ public static class UpdateService
             if (Directory.Exists(outDir)) Directory.Delete(outDir, recursive: true);
             ZipFile.ExtractToDirectory(downloadedPath, outDir);
             string[] candidates = Directory.GetFiles(outDir, "*.exe", SearchOption.AllDirectories);
-            string? pick = Array.Find(candidates, c => Path.GetFileName(c).Contains("GTA6-Saudi-Arabic-Launcher", StringComparison.OrdinalIgnoreCase))
+            string? pick = Array.Find(candidates, c => (Path.GetFileName(c).Contains("DaleelHub", StringComparison.OrdinalIgnoreCase) || Path.GetFileName(c).Contains("GTA6-Saudi-Arabic-Launcher", StringComparison.OrdinalIgnoreCase)))
                           ?? Array.Find(candidates, c => true);
             if (pick == null) throw new InvalidOperationException("ملف الـ zip ما يحتوي على exe صالح للانشر.");
             return pick;
@@ -350,7 +350,7 @@ public static class UpdateService
     /// <summary>Launches a detached helper that waits for this process to exit, swaps the exe, restarts it.</summary>
     public static void LaunchInstallerAndExit(string newExePath, string? restartArgs = null)
     {
-        string current = Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "GTA6-Saudi-Arabic-Launcher.exe");
+        string current = Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "DaleelHub.exe");
         if (string.Equals(Path.GetFullPath(current), Path.GetFullPath(newExePath), StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("ملف التحديث هو نفسه الملف الحالي.");
         int pid = Environment.ProcessId;

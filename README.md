@@ -5,7 +5,7 @@
 - الهوية البصرية: `Brand/IDENTITY.md`
 - اللوقو والأصول: `Brand/logo-daleel-icon.svg`، `Brand/logo-daleel-lockup.svg`، `Brand/daleel-cover.svg` (+ PNG)
 - الهوية غير مرتبطة بالتعريب أو بـ GTA VI — مصممة كمنصة قابلة للتوسع.
-- الملف الجاهز: `publish\GTA6-Saudi-Arabic-Launcher.exe` (ملف واحد، ما يحتاج تثبيت).
+- الملف الجاهز: `publish\DaleelHub.exe` (ملف واحد، ما يحتاج تثبيت).
 
 ---
 
@@ -50,7 +50,7 @@
 
 الواجهة الآن عبارة عن هَب بشريط جانبي فيه الأقسام: **الرئيسية، التعريب، المكتبة، الأدوات، التنزيلات، الإعدادات**. قسم **«التعريب»** هو القسم الجاهز حالياً، وباقي الأقسام صفحات «قريباً» مهيّأة للربط لاحقاً. النافذة قابلة لتغيير الحجم، وتتذكّر أبعادها وموقعها بين التشغيلات.
 
-1. شغّل `GTA6-Saudi-Arabic-Launcher.exe`.
+1. شغّل `DaleelHub.exe`.
 2. تأكد إن مسار اللعبة ومسار `VODKA` مضبوطين (يكتشفهم تلقائياً) من «إظهار المسارات» داخل قسم التعريب.
 3. اختر الخط العربي (الافتراضي: **IBM Plex Arabic**، وفيه ثمانية سانس / ثمانية سيريف / تاهوما).
 4. اضغط **«تثبيت / تحديث التعريب»**.
@@ -73,7 +73,7 @@ mods\
 
 تشغيل من سطر الأوامر (اختياري):
 ```
-GTA6-Saudi-Arabic-Launcher.exe --install [--game <مجلد اللعبة>] [--vodka <مجلد VODKA>] [--font ibm_plex] [--subs-only] [--off]
+DaleelHub.exe --install [--game <مجلد اللعبة>] [--vodka <مجلد VODKA>] [--font ibm_plex] [--subs-only] [--off]
 ```
 
 ---
@@ -86,7 +86,7 @@ GTA6-Saudi-Arabic-Launcher.exe --install [--game <مجلد اللعبة>] [--vod
 **الطريقة من المصدر:** أضف سطر `English<TAB>الترجمة السعودية` في `Data\translations.tsv`، ثم شغّل:
 ```
 dotnet run --project Tools\PackBuilder -- Data\translations.tsv <مسار en-US.tsv> Assets\ar_strings_packed.bin
-dotnet publish GTA6SaudiLauncher.csproj -c Release -o publish
+dotnet publish DaleelHub.csproj -c Release -o publish
 ```
 الأداة تفحص إن كل جملة انطابقت مع اللعبة، وتولّد فهرس `LAR1` مرتّب تصاعدياً بالهاشات.
 
@@ -102,14 +102,14 @@ dotnet publish GTA6SaudiLauncher.csproj -c Release -o publish
 - زر **«التحقق من التحديث»** (أسفل الشريط الجانبي) ينزّل ملف التحديث (`.exe` أو `.zip`)، يتحقق من بصمة `SHA-256` (من `digest` حق GitHub أو من ملف `SHA256SUMS.txt` المرفق)، يفحص ترويسة `MZ`، ثم يستبدل الـ exe ويعيد تشغيل البرنامج.
 - لفحص التحديث من سطر الأوامر (مرّر التوكن عبر متغير البيئة `GITHUB_TOKEN`):
   ```
-  GTA6-Saudi-Arabic-Launcher.exe --check-update https://github.com/dqwEFDWFDWEF/GTA6-Saudi-Arabic-Launcher
+  DaleelHub.exe --check-update https://github.com/dqwEFDWFDWEF/GTA6-Saudi-Arabic-Launcher
   ```
 
 **نشر إصدار جديد (للتحديث):**
-1. ارفع رقم الإصدار في `GTA6SaudiLauncher.csproj` (مثلاً `<Version>2.1.0</Version>`).
-2. ابنِ وانشر: `dotnet publish GTA6SaudiLauncher.csproj -c Release -o publish`
+1. ارفع رقم الإصدار في `DaleelHub.csproj` (مثلاً `<Version>2.1.0</Version>`).
+2. ابنِ وانشر: `dotnet publish DaleelHub.csproj -c Release -o publish`
 3. أنشئ Release جديد بوسم مطابق مثل `v2.1.0` (أحدث من الحالي).
-4. أرفق `GTA6-Saudi-Arabic-Launcher.exe` في الـ Release، ويُفضّل معه `SHA256SUMS.txt` فيه سطر `<sha256>  GTA6-Saudi-Arabic-Launcher.exe`.
+4. أرفق `DaleelHub.exe` في الـ Release، ويُفضّل معه `SHA256SUMS.txt` فيه سطر `<sha256>  DaleelHub.exe`.
 5. أي مستخدم على إصدار أقدم يشوف التحديث تلقائياً عند الفتح.
 
 ---

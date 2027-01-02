@@ -7,11 +7,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
-using Gta6SaudiLauncher.Core;
-using Gta6SaudiLauncher.Infrastructure;
+using DaleelHub.Core;
+using DaleelHub.Infrastructure;
 using Microsoft.Win32;
 
-namespace Gta6SaudiLauncher.ViewModels;
+namespace DaleelHub.ViewModels;
 
 /// <summary>
 /// Singleton view model for the localization tab. Owns settings, the operation log, busy state and all
@@ -36,6 +36,8 @@ public sealed class LocalizationViewModel : ObservableObject
     public RelayCommand ModsFolderCommand { get; }
     public RelayCommand VodkaLauncherCommand { get; }
     public RelayCommand ClearLogCommand { get; }
+    public RelayCommand SelectVodkaCommand { get; }
+    public RelayCommand SelectSuspectCommand { get; }
     public AsyncRelayCommand InstallCommand { get; }
     public AsyncRelayCommand RebuildCommand { get; }
     public AsyncRelayCommand ImportCommand { get; }
@@ -50,21 +52,20 @@ public sealed class LocalizationViewModel : ObservableObject
     {
         Config = SettingsStore.Current;
 
-        LocalizationCore.AutoDetect(Config, out bool gameFound, out bool vodkaFound);
+        LocalizationCore.AutoDetect(Config, out bool gameFound, out bool vodkaFound, out bool suspectFound);
 
         FontLabels = LocalizationCore.Fonts.Select(f => f.Label).ToList();
         int fontIndex = Array.FindIndex(LocalizationCore.Fonts, f => f.Key == Config.Font);
         _fontIndex = Math.Max(0, fontIndex);
 
-        PathsExpanded = !gameFound || !vodkaFound ||
-                        string.IsNullOrEmpty(Config.GameDir) || string.IsNullOrEmpty(Config.VodkaDir);
-
         AddLog(gameFound ? LogKind.Success : LogKind.Warn,
             gameFound ? $"تم العثور على اللعبة: {Config.GameDir}" : "لم يتم العثور على مجلد اللعبة تلقائياً — حدده يدوياً.");
         AddLog(vodkaFound ? LogKind.Success : LogKind.Warn,
-            vodkaFound ? $"تم العثور على VODKA: {Config.VodkaDir}" : "لم يتم العثور على VODKA تلقائياً — حدده يدوياً.");
+            vodkaFound ? $"تم العثور على VODKA: {Config.VodkaDir}" : "لم يتم العثور على VODKA تلقائياً — إن كنت تستخدم Suspect اختره من الإعدادات.");
+        if (suspectFound)
+            AddLog(LogKind.Success, $"تم العثور على Suspect: {Config.SuspectDir}");
         AddLog(LogKind.Info, "جاهز. هذا الإصدار يثبّت تعريب عربي فصيح كامل (تغطية ~100٪ من نصوص اللعبة).");
-        AddLog(LogKind.Info, "ملفات الترجمة الواضحة موجودة في مجلد Translation بجانب البرنامج — عدّل اللي تبيه ثم اضغط «إعادة بناء الحزمة» أو «استيراد تعديل».");
+        AddLog(LogKind.Info, "يدعم التشغيل عبر VODKA أو Suspect — اختر اللانشر من بطاقة إعدادات التشغيل.");
 
         InstallCommand = new AsyncRelayCommand(InstallAsync, () => !IsBusy);
         RebuildCommand = new AsyncRelayCommand(RebuildAsync, () => !IsBusy);
@@ -75,6 +76,8 @@ public sealed class LocalizationViewModel : ObservableObject
         ModsFolderCommand = new RelayCommand(OpenModsFolder, () => !IsBusy);
         VodkaLauncherCommand = new RelayCommand(OpenVodkaLauncher, () => !IsBusy);
         ClearLogCommand = new RelayCommand(ClearLog);
+        SelectVodkaCommand = new RelayCommand(() => SelectLauncher("vodka"));
+        SelectSuspectCommand = new RelayCommand(() => SelectLauncher("suspect"));
 
         RefreshDashboard();
     }
@@ -108,7 +111,12 @@ public sealed class LocalizationViewModel : ObservableObject
         private set => SetProperty(ref _footerToolTip, value);
     }
 
-    public bool PathsExpanded { get; set; }
+    public string Launcher => string.Equals(Config.Launcher, "suspect", StringComparison.OrdinalIgnoreCase) ? "suspect" : "vodka";
+    public bool IsVodka => Launcher == "vodka";
+    public bool IsSuspect => Launcher == "suspect";
+    public string ActiveLauncherName => IsSuspect ? "Suspect" : "VODKA";
+    public string ActiveLauncherDir => IsSuspect ? Config.SuspectDir : Config.VodkaDir;
+    public string ActiveModsDir => Path.Combine(ActiveLauncherDir, "mods");
 
     public int FontIndex
     {
@@ -182,7 +190,39 @@ public sealed class LocalizationViewModel : ObservableObject
         }
     }
 
+    public string SuspectDir
+    {
+        get => Config.SuspectDir;
+        set
+        {
+            string cleaned = (value ?? "").Trim();
+            if (Config.SuspectDir == cleaned) return;
+            Config.SuspectDir = cleaned;
+            OnPropertyChanged();
+            SaveSettingsQuiet();
+            RefreshDashboard();
+        }
+    }
+
     // ===== Settings =====
+
+    private void SelectLauncher(string launcher)
+    {
+        if (IsBusy) return;
+        if (Launcher == launcher) return;
+        Config.Launcher = launcher;
+        SaveSettingsQuiet();
+        OnPropertyChanged(nameof(Launcher));
+        OnPropertyChanged(nameof(IsVodka));
+        OnPropertyChanged(nameof(IsSuspect));
+        OnPropertyChanged(nameof(ActiveLauncherName));
+        OnPropertyChanged(nameof(ActiveLauncherDir));
+        OnPropertyChanged(nameof(ActiveModsDir));
+        RefreshDashboard();
+        AddLog(LogKind.Info, launcher == "suspect"
+            ? "تم اختيار لانشر Suspect — التثبيت والتشغيل سيتم عبره."
+            : "تم اختيار لانشر VODKA — التثبيت والتشغيل سيتم عبره.");
+    }
 
     private void SaveSettingsQuiet()
     {
@@ -269,11 +309,15 @@ public sealed class LocalizationViewModel : ObservableObject
     {
         var st = LocalizationCore.GetStatus(Config);
 
+        bool suspect = IsSuspect;
+        string launcherName = suspect ? "Suspect" : "VODKA";
+        bool launcherReady = suspect ? st.SuspectReady : st.VodkaReady;
+
         string footer;
         Brush dot;
-        if (!st.GameReady && !st.VodkaReady)
+        if (!st.GameReady && !launcherReady)
         {
-            footer = "المسارات غير مكتملة — افتح «المسارات» وحدد مجلد اللعبة و VODKA";
+            footer = "المسارات غير مكتملة — حدد مجلد اللعبة و VODKA أو Suspect";
             dot = Res("Warn");
         }
         else if (!st.GameReady)
@@ -281,14 +325,16 @@ public sealed class LocalizationViewModel : ObservableObject
             footer = "مجلد اللعبة غير صحيح — لازم يحتوي game_scarlett_master.exe";
             dot = Res("Danger");
         }
-        else if (!st.VodkaReady)
+        else if (!launcherReady)
         {
-            footer = "مجلد VODKA غير صحيح — لازم يحتوي vodka.exe";
+            footer = suspect
+                ? "مجلد Suspect غير صحيح — لازم يحتوي versions\\v*\\suspect-classic.exe"
+                : "مجلد VODKA غير صحيح — لازم يحتوي vodka.exe";
             dot = Res("Danger");
         }
         else if (!st.Installed)
         {
-            footer = "جاهز للتثبيت — لم يُثبَّت التعريب بعد";
+            footer = $"جاهز للتثبيت — لم يُثبَّت التعريب في {launcherName} بعد";
             dot = Res("Gold");
         }
         else if (!Config.Enabled)
@@ -298,13 +344,16 @@ public sealed class LocalizationViewModel : ObservableObject
         }
         else
         {
-            footer = "التعريب مثبّت ومفعّل — جاهز للتشغيل";
+            footer = $"التعريب مثبّت ومفعّل — جاهز للتشغيل عبر {launcherName}";
             dot = Res("Emerald");
         }
 
         FooterText = footer;
         FooterDot = dot;
-        FooterToolTip = $"اللعبة: {(Config.GameDir.Length > 0 ? Config.GameDir : "غير محددة")}\nVODKA: {(Config.VodkaDir.Length > 0 ? Config.VodkaDir : "غير محددة")}";
+        FooterToolTip =
+            $"اللعبة: {(Config.GameDir.Length > 0 ? Config.GameDir : "غير محددة")}\n" +
+            $"VODKA: {(Config.VodkaDir.Length > 0 ? Config.VodkaDir : "غير محددة")}\n" +
+            $"Suspect: {(Config.SuspectDir.Length > 0 ? Config.SuspectDir : "غير محدد")}";
         DashboardChanged?.Invoke();
     }
 
@@ -312,7 +361,7 @@ public sealed class LocalizationViewModel : ObservableObject
 
     private bool ValidatePathsOrWarn()
     {
-        string err = LocalizationCore.Validate(Config.GameDir, Config.VodkaDir);
+        string err = LocalizationCore.Validate(Config);
         if (err.Length == 0) return true;
         AddLog(LogKind.Warn, err);
         Toast("أكمل المسارات أولاً", ToastKind.Warn);
@@ -329,7 +378,8 @@ public sealed class LocalizationViewModel : ObservableObject
         string fontKey = CurrentFontKey;
         bool enabled = Config.Enabled;
         bool subs = Config.SubtitlesOnly;
-        string vodka = Config.VodkaDir;
+        string modsDir = ActiveModsDir;
+        string launcherName = ActiveLauncherName;
 
         SetBusy(true, "جارٍ التثبيت...");
         try
@@ -340,12 +390,12 @@ public sealed class LocalizationViewModel : ObservableObject
                 var pack = LocalizationCore.TryLoadPackBytes(out string src);
                 if (pack == null) throw new Exception("لم أجد حزمة الترجمة ar_strings_packed.bin. ضعها بجانب البرنامج أو داخل مجلد Assets.");
                 l.Add($"مصدر الحزمة: {src}");
-                LocalizationCore.InstallCore(vodka, fontKey, enabled, subs, pack, m => l.Add(m));
+                LocalizationCore.InstallCore(modsDir, fontKey, enabled, subs, pack, m => l.Add(m), launcherName);
                 return l;
             });
             foreach (var line in logs) AddLog(KindFor(line), line);
             RefreshDashboard();
-            Toast("تم تثبيت التعريب بنجاح");
+            Toast($"تم تثبيت التعريب في {launcherName} بنجاح");
         }
         catch (Exception ex)
         {
@@ -364,9 +414,9 @@ public sealed class LocalizationViewModel : ObservableObject
         if (IsBusy) return;
         SaveSettingsQuiet();
         if (!ValidatePathsOrWarn()) return;
-        LocalizationCore.Launch(Config.VodkaDir, Config.GameDir, CurrentFontKey, withArabic,
-            m => AddLog(KindFor(m), m));
-        Toast(withArabic ? "جارٍ تشغيل اللعبة مع التعريب" : "جارٍ تشغيل اللعبة بدون تعريب", ToastKind.Info);
+        string launcherName = ActiveLauncherName;
+        LocalizationCore.Launch(Config, CurrentFontKey, withArabic, m => AddLog(KindFor(m), m));
+        Toast(withArabic ? $"جارٍ تشغيل اللعبة مع التعريب عبر {launcherName}" : $"جارٍ تشغيل اللعبة بدون تعريب عبر {launcherName}", ToastKind.Info);
     }
 
     private void OpenTranslationFolder()
@@ -385,16 +435,16 @@ public sealed class LocalizationViewModel : ObservableObject
 
     private void OpenModsFolder()
     {
-        if (string.IsNullOrWhiteSpace(Config.VodkaDir))
+        if (string.IsNullOrWhiteSpace(ActiveLauncherDir))
         {
-            AddLog(LogKind.Warn, "حدد مجلد VODKA أولاً لفتح مجلد mods.");
-            Toast("حدد مجلد VODKA أولاً", ToastKind.Warn);
+            AddLog(LogKind.Warn, $"حدد مجلد {ActiveLauncherName} أولاً لفتح مجلد mods.");
+            Toast($"حدد مجلد {ActiveLauncherName} أولاً", ToastKind.Warn);
             return;
         }
         try
         {
-            LocalizationCore.OpenModsFolder(Config.VodkaDir);
-            AddLog(LogKind.File, $"تم فتح مجلد mods: {Path.Combine(Config.VodkaDir, "mods")}");
+            LocalizationCore.OpenModsFolder(ActiveLauncherDir);
+            AddLog(LogKind.File, $"تم فتح مجلد mods: {Path.Combine(ActiveLauncherDir, "mods")}");
         }
         catch (Exception ex)
         {
@@ -406,8 +456,16 @@ public sealed class LocalizationViewModel : ObservableObject
     private void OpenVodkaLauncher()
     {
         SaveSettingsQuiet();
-        if (!ValidatePathsOrWarn()) return;
-        string? problem = LocalizationCore.OpenVodkaLauncher(Config.VodkaDir, m => AddLog(KindFor(m), m));
+        string vodka = Config.VodkaDir;
+        if (string.IsNullOrWhiteSpace(vodka) || !File.Exists(Path.Combine(vodka, "vodka.exe")))
+        {
+            const string msg = "مسار VODKA غير صحيح: لازم يكون فيه vodka.exe";
+            AddLog(LogKind.Warn, msg);
+            Toast("مسار VODKA غير صحيح", ToastKind.Warn);
+            Dialog("تنبيه", msg, DialogKind.Warn);
+            return;
+        }
+        string? problem = LocalizationCore.OpenVodkaLauncher(vodka, m => AddLog(KindFor(m), m));
         if (problem != null)
         {
             AddLog(LogKind.Warn, problem);

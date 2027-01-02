@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using Gta6SaudiLauncher.Core;
-using Gta6SaudiLauncher.Infrastructure;
-using Gta6SaudiLauncher.Modules;
+using DaleelHub.Core;
+using DaleelHub.Infrastructure;
+using DaleelHub.Modules;
 
-namespace Gta6SaudiLauncher.ViewModels;
+namespace DaleelHub.ViewModels;
 
 /// <summary>One module card shown on the Daleel hub dashboard.</summary>
 public sealed class HomeModuleCard
@@ -66,7 +66,7 @@ public sealed class HomeViewModel : ObservableObject
     private static string SubtitleFor(string id) => id switch
     {
         "localization" => "الترجمة العربية وتشغيل اللعبة",
-        "library" => "ألعابك ومحتواك وإضافاتك",
+        "radio" => "راديو دَليل — أغانيك داخل اللعبة",
         "tools" => "أدوات مساعدة واختصارات",
         "downloads" => "التنزيلات والتحديثات",
         "settings" => "المظهر والمزايا والبيانات",

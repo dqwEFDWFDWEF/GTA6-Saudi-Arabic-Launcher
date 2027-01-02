@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace Gta6SaudiLauncher.Modules;
+namespace DaleelHub.Modules;
 
 /// <summary>One sidebar entry. ViewModel is what the shell's ContentControl renders (DataTemplates in App.xaml).</summary>
 public sealed class ModuleDescriptor

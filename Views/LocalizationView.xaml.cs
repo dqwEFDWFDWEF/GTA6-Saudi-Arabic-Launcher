@@ -6,11 +6,11 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using Gta6SaudiLauncher.Core;
-using Gta6SaudiLauncher.ViewModels;
+using DaleelHub.Core;
+using DaleelHub.ViewModels;
 using Microsoft.Win32;
 
-namespace Gta6SaudiLauncher.Views;
+namespace DaleelHub.Views;
 
 public partial class LocalizationView : UserControl
 {
@@ -20,7 +20,7 @@ public partial class LocalizationView : UserControl
     private static readonly CubicEase EaseIn = new() { EasingMode = EasingMode.EaseIn };
 
     private LocalizationViewModel? _vm;
-    private bool _pathsExpanded;
+    private bool _advancedExpanded;
     private double _progressRatio;
     private bool _isWide;
     private bool _layoutApplied;
@@ -71,7 +71,7 @@ public partial class LocalizationView : UserControl
         if (_vm == null) return;
         _layoutApplied = false;
         ApplyResponsive(ActualWidth >= WideThreshold, force: true);
-        SetPathsExpanded(_vm.PathsExpanded, animate: false, persist: false);
+        SetAdvancedExpanded(false, animate: false);
         ApplyFontPreview(_vm.CurrentFontKey);
         UpdateBusyVisuals(_vm.IsBusy);
         RefreshDashboard(false);
@@ -100,20 +100,18 @@ public partial class LocalizationView : UserControl
         StackB.Children.Clear();
         if (wide)
         {
-            StackA.Children.Add(CardDashboard);
+            StackA.Children.Add(CardStatus);
             StackA.Children.Add(CardSettings);
             StackB.Children.Add(ActionsPanel);
-            StackB.Children.Add(PathsClip);
             StackB.Children.Add(CardLog);
             ActionsPanel.Margin = new Thickness(0);
             ColGap.Width = new GridLength(14);
         }
         else
         {
-            StackA.Children.Add(CardDashboard);
+            StackA.Children.Add(CardStatus);
             StackA.Children.Add(CardSettings);
             StackA.Children.Add(ActionsPanel);
-            StackA.Children.Add(PathsClip);
             StackA.Children.Add(CardLog);
             ActionsPanel.Margin = new Thickness(0, 14, 0, 0);
             ColGap.Width = new GridLength(0);
@@ -126,9 +124,9 @@ public partial class LocalizationView : UserControl
     {
         string? family = key switch
         {
-            "ibm_plex" => "pack://application:,,,/GTA6-Saudi-Arabic-Launcher;component/Assets/Fonts/#IBM Plex Sans Arabic",
-            "tajawal_comfort" => "pack://application:,,,/GTA6-Saudi-Arabic-Launcher;component/Assets/Fonts/#Tajawal",
-            "cairo_comfort" => "pack://application:,,,/GTA6-Saudi-Arabic-Launcher;component/Assets/Fonts/#Cairo",
+            "ibm_plex" => "pack://application:,,,/DaleelHub;component/Assets/Fonts/#IBM Plex Sans Arabic",
+            "tajawal_comfort" => "pack://application:,,,/DaleelHub;component/Assets/Fonts/#Tajawal",
+            "cairo_comfort" => "pack://application:,,,/DaleelHub;component/Assets/Fonts/#Cairo",
             _ => null,
         };
         try
@@ -172,84 +170,94 @@ public partial class LocalizationView : UserControl
         _vm.VodkaDir = dlg.FolderName;
     }
 
-    private void PathsBtn_Click(object sender, RoutedEventArgs e) => SetPathsExpanded(!_pathsExpanded, animate: true, persist: true);
-
-    private void SetPathsExpanded(bool expanded, bool animate, bool persist)
+    private void BrowseSuspect_Click(object sender, RoutedEventArgs e)
     {
-        _pathsExpanded = expanded;
-        if (persist && _vm != null) _vm.PathsExpanded = expanded;
-        PathsBtnLabel.Text = expanded ? "إخفاء المسارات" : "إظهار المسارات";
+        if (_vm == null) return;
+        var dlg = new OpenFolderDialog { Title = "المجلد اللي فيه versions\\v*\\suspect-classic.exe", Multiselect = false };
+        if (!string.IsNullOrWhiteSpace(_vm.SuspectDir) && Directory.Exists(_vm.SuspectDir)) dlg.InitialDirectory = _vm.SuspectDir;
+        if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
+        _vm.SuspectDir = dlg.FolderName;
+    }
 
-        var chevronFrom = PathsChevron.Angle;
+    // ===== Advanced tools expander =====
+
+    private void AdvancedBtn_Click(object sender, RoutedEventArgs e) =>
+        SetAdvancedExpanded(!_advancedExpanded, animate: true);
+
+    private void SetAdvancedExpanded(bool expanded, bool animate)
+    {
+        _advancedExpanded = expanded;
+
+        var chevronFrom = AdvancedChevron.Angle;
         var chevronTo = expanded ? 180 : 0;
         if (animate)
         {
-            PathsChevron.BeginAnimation(RotateTransform.AngleProperty, new DoubleAnimation(chevronFrom, chevronTo, TimeSpan.FromMilliseconds(220))
+            AdvancedChevron.BeginAnimation(RotateTransform.AngleProperty, new DoubleAnimation(chevronFrom, chevronTo, TimeSpan.FromMilliseconds(220))
             {
                 EasingFunction = EaseOut,
             });
         }
         else
         {
-            PathsChevron.BeginAnimation(RotateTransform.AngleProperty, null);
-            PathsChevron.Angle = chevronTo;
+            AdvancedChevron.BeginAnimation(RotateTransform.AngleProperty, null);
+            AdvancedChevron.Angle = chevronTo;
         }
 
-        PathsClip.BeginAnimation(HeightProperty, null);
+        AdvancedClip.BeginAnimation(HeightProperty, null);
 
         if (expanded)
         {
-            PathsCard.Visibility = Visibility.Visible;
-            double width = PathsClip.ActualWidth > 0 ? PathsClip.ActualWidth : 420;
-            PathsCard.Measure(new Size(width, double.PositiveInfinity));
-            double target = PathsCard.DesiredSize.Height;
+            AdvancedCard.Visibility = Visibility.Visible;
+            double width = AdvancedClip.ActualWidth > 0 ? AdvancedClip.ActualWidth : 420;
+            AdvancedCard.Measure(new Size(width, double.PositiveInfinity));
+            double target = AdvancedCard.DesiredSize.Height;
             if (target <= 0) target = 132;
-            if (!animate || !IsLoaded || PathsClip.ActualHeight >= target - 0.5)
+            if (!animate || !IsLoaded || AdvancedClip.ActualHeight >= target - 0.5)
             {
-                PathsClip.Height = double.NaN;
+                AdvancedClip.Height = double.NaN;
                 return;
             }
-            PathsClip.Height = double.NaN;
-            PathsCard.Measure(new Size(width, double.PositiveInfinity));
-            target = PathsCard.DesiredSize.Height;
+            AdvancedClip.Height = double.NaN;
+            AdvancedCard.Measure(new Size(width, double.PositiveInfinity));
+            target = AdvancedCard.DesiredSize.Height;
             var grow = new DoubleAnimation(0, target, TimeSpan.FromMilliseconds(260)) { EasingFunction = EaseOut };
             grow.Completed += (_, _) =>
             {
-                if (_pathsExpanded)
+                if (_advancedExpanded)
                 {
-                    PathsClip.BeginAnimation(HeightProperty, null);
-                    PathsClip.Height = double.NaN;
+                    AdvancedClip.BeginAnimation(HeightProperty, null);
+                    AdvancedClip.Height = double.NaN;
                 }
             };
-            PathsClip.Height = 0;
-            PathsClip.BeginAnimation(HeightProperty, grow);
-            PathsClip.Opacity = 0;
-            PathsClip.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220)) { EasingFunction = EaseOut });
+            AdvancedClip.Height = 0;
+            AdvancedClip.BeginAnimation(HeightProperty, grow);
+            AdvancedClip.Opacity = 0;
+            AdvancedClip.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(220)) { EasingFunction = EaseOut });
         }
         else
         {
-            double current = PathsClip.ActualHeight;
+            double current = AdvancedClip.ActualHeight;
             if (!animate || current <= 0.5)
             {
-                PathsClip.Height = 0;
-                PathsClip.Opacity = 1;
-                PathsCard.Visibility = Visibility.Collapsed;
+                AdvancedClip.Height = 0;
+                AdvancedClip.Opacity = 1;
+                AdvancedCard.Visibility = Visibility.Collapsed;
                 return;
             }
             var shrink = new DoubleAnimation(current, 0, TimeSpan.FromMilliseconds(200)) { EasingFunction = EaseIn };
             shrink.Completed += (_, _) =>
             {
-                if (_pathsExpanded) return;
-                PathsClip.BeginAnimation(HeightProperty, null);
-                PathsClip.Height = 0;
-                PathsCard.Visibility = Visibility.Collapsed;
-                PathsClip.Opacity = 1;
+                if (_advancedExpanded) return;
+                AdvancedClip.BeginAnimation(HeightProperty, null);
+                AdvancedClip.Height = 0;
+                AdvancedCard.Visibility = Visibility.Collapsed;
+                AdvancedClip.Opacity = 1;
             };
-            PathsClip.BeginAnimation(HeightProperty, shrink);
+            AdvancedClip.BeginAnimation(HeightProperty, shrink);
         }
     }
 
-    // ===== Dashboard =====
+    // ===== Status card =====
 
     private Brush Res(string key) => (Brush)FindResource(key);
 
@@ -258,7 +266,7 @@ public partial class LocalizationView : UserControl
         if (_vm == null) return;
         var st = LocalizationCore.GetStatus(_vm.Config);
 
-        // installed chip
+        // installed chip (in the active launcher)
         if (st.Installed)
         {
             InstalledChip.Background = Res("EmeraldSoft");
@@ -299,17 +307,12 @@ public partial class LocalizationView : UserControl
         // coverage
         CoverageValue.Text = string.Format(CultureInfo.InvariantCulture, "{0:F2}٪", st.CoveragePercent);
         CoverageValue.Foreground = hasPack ? Res("Text1") : Res("Text3");
+        string vodka = st.VodkaReady ? (st.VodkaInstalled ? "مثبّت" : "غير مثبّت") : "غير موجود";
+        string suspect = st.SuspectReady ? (st.SuspectInstalled ? "مثبّت" : "غير مثبّت") : "غير موجود";
         CoverageDetail.Text = hasPack
-            ? $"{st.PackCount.ToString("N0", CultureInfo.InvariantCulture)} من {LocalizationCore.ExpectedStringCount.ToString("N0", CultureInfo.InvariantCulture)} نص"
+            ? $"{st.PackCount.ToString("N0", CultureInfo.InvariantCulture)} من {LocalizationCore.ExpectedStringCount.ToString("N0", CultureInfo.InvariantCulture)} نص • {string.Format(CultureInfo.InvariantCulture, "{0:F1} MB", st.PackSizeMb)} • VODKA: {vodka} • Suspect: {suspect}"
             : "لا توجد حزمة ترجمة صالحة";
         AnimateProgress(hasPack ? st.PackCount / (double)LocalizationCore.ExpectedStringCount : 0, animate);
-
-        // stat tiles
-        StatCount.Text = hasPack ? st.PackCount.ToString("N0", CultureInfo.InvariantCulture) : "—";
-        StatSize.Text = hasPack ? string.Format(CultureInfo.InvariantCulture, "{0:F1} MB", st.PackSizeMb) : "—";
-        bool filesReady = st.GameReady && st.VodkaReady;
-        StatFiles.Text = filesReady ? "جاهزة" : "ناقصة";
-        StatFiles.Foreground = filesReady ? Res("Emerald") : Res("Danger");
     }
 
     private void ProgressTrack_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -366,10 +369,11 @@ public partial class LocalizationView : UserControl
                 _vm?.AddLog(LogKind.Warn, "مجلد اللعبة غير صحيح — لازم يحتوي game_scarlett_master.exe");
                 break;
             case "paths":
-                SetPathsExpanded(true, animate: false, persist: true);
+            case "advanced":
+                SetAdvancedExpanded(true, animate: false);
                 break;
             case "paths-animated":
-                SetPathsExpanded(true, animate: true, persist: true);
+                SetAdvancedExpanded(true, animate: true);
                 break;
             case "busy":
                 _vm?.BeginExternalBusy("جارٍ التثبيت...");

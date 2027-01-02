@@ -4,23 +4,25 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using Gta6SaudiLauncher.Core;
-using Gta6SaudiLauncher.Infrastructure;
-using Gta6SaudiLauncher.Modules;
+using DaleelHub.Core;
+using DaleelHub.Infrastructure;
+using DaleelHub.Modules;
 
-namespace Gta6SaudiLauncher.ViewModels;
+namespace DaleelHub.ViewModels;
 
 /// <summary>Shell view model: module registry, selected tab and the update button in the sidebar.</summary>
 public sealed class ShellViewModel : ObservableObject
 {
     public const string HomeModuleId = "home";
     public const string LocalizationModuleId = "localization";
+    public const string RadioModuleId = "radio";
 
     private ModuleDescriptor _selectedModule;
     private string _updateStatusText = "اضغط «التحقق من التحديث» للتحقق من وجود إصدار أحدث.";
     private bool _isCheckingUpdate;
 
     public LocalizationViewModel Localization { get; }
+    public RadioViewModel Radio { get; }
     public ObservableCollection<ModuleDescriptor> Modules { get; }
     public AsyncRelayCommand CheckUpdateCommand { get; }
 
@@ -33,8 +35,10 @@ public sealed class ShellViewModel : ObservableObject
     {
         Localization = new LocalizationViewModel();
         Localization.ToastRequested += (message, kind) => ToastRequested?.Invoke(message, kind);
+        Radio = new RadioViewModel();
+        Radio.ToastRequested += (message, kind) => ToastRequested?.Invoke(message, kind);
 
-        var modules = BuildModules(Localization).ToList();
+        var modules = BuildModules(Localization, Radio).ToList();
         var home = new HomeViewModel(modules, SelectModule, Localization.FooterText);
         modules.Insert(0, new ModuleDescriptor(HomeModuleId, "الرئيسية", "\uE80F", false, home));
         Modules = new ObservableCollection<ModuleDescriptor>(modules);
@@ -44,13 +48,11 @@ public sealed class ShellViewModel : ObservableObject
         Localization.BusyChanged += _ => CheckUpdateCommand.RaiseCanExecuteChanged();
     }
 
-    private static IEnumerable<ModuleDescriptor> BuildModules(LocalizationViewModel localization)
+    private static IEnumerable<ModuleDescriptor> BuildModules(LocalizationViewModel localization, RadioViewModel radio)
     {
         yield return new ModuleDescriptor(LocalizationModuleId, "التعريب", "\uE774", false, localization);
 
-        yield return new ModuleDescriptor("library", "المكتبة", "\uE8F1", true, new PlaceholderViewModel(
-            "المكتبة", "ألعابك ومحتواك وإضافاتك في مكان واحد", "\uE8F1", "قسم المكتبة",
-            "مكان مخصص لكل ما تضيفه لاحقاً: ألعاب، حزم، إضافات، ومحتوى — مع عرض منظم وبحث سريع."));
+        yield return new ModuleDescriptor(RadioModuleId, "الراديو", "\uE8D6", false, radio);
 
         yield return new ModuleDescriptor("tools", "الأدوات", "\uE90F", true, new PlaceholderViewModel(
             "الأدوات", "أدوات مساعدة واختصارات سريعة", "\uE90F", "قسم الأدوات",

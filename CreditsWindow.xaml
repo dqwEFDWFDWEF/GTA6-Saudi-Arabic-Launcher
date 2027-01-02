@@ -1,4 +1,4 @@
-<Window x:Class="Gta6SaudiLauncher.CreditsWindow"
+<Window x:Class="DaleelHub.CreditsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="عن المشروع"

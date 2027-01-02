@@ -24,7 +24,7 @@
     <SolidColorBrush x:Key="Info" Color="#7FB2F0"/>
     <SolidColorBrush x:Key="InfoSoft" Color="#16212F"/>
 
-    <FontFamily x:Key="AppFont">pack://application:,,,/GTA6-Saudi-Arabic-Launcher;component/Assets/Fonts/#IBM Plex Sans Arabic</FontFamily>
+    <FontFamily x:Key="AppFont">pack://application:,,,/DaleelHub;component/Assets/Fonts/#IBM Plex Sans Arabic</FontFamily>
     <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
     <!-- ============ Text helpers ============ -->

@@ -1,8 +1,8 @@
 using System;
 using System.Windows;
-using Gta6SaudiLauncher.Core;
+using DaleelHub.Core;
 
-namespace Gta6SaudiLauncher.Services;
+namespace DaleelHub.Services;
 
 /// <summary>Restores and persists the shell window bounds in settings.json.</summary>
 public static class WindowStateHelper

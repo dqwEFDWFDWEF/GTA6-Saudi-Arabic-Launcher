@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace Gta6SaudiLauncher.Infrastructure;
+namespace DaleelHub.Infrastructure;
 
 public abstract class ObservableObject : INotifyPropertyChanged
 {

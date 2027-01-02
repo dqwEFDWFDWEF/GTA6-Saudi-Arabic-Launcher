@@ -5,12 +5,12 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
-using Gta6SaudiLauncher.Core;
-using Gta6SaudiLauncher.Services;
-using Gta6SaudiLauncher.ViewModels;
-using Gta6SaudiLauncher.Views;
+using DaleelHub.Core;
+using DaleelHub.Services;
+using DaleelHub.ViewModels;
+using DaleelHub.Views;
 
-namespace Gta6SaudiLauncher;
+namespace DaleelHub;
 
 public partial class MainWindow : Window
 {
@@ -21,6 +21,8 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _toastTimer = new();
     private int _toastVersion;
     private bool _loaded;
+
+    public RadioViewModel Radio => _vm.Radio;
 
     public MainWindow()
     {
@@ -185,25 +187,32 @@ public partial class MainWindow : Window
         if (_vm.SelectedModule.Id != ShellViewModel.LocalizationModuleId)
         {
             _vm.SelectModule(ShellViewModel.LocalizationModuleId);
-            UpdateLayout();
         }
 
-        var loc = FindVisualChild<LocalizationView>(PageContent);
-        switch (action)
+        // The content template is instantiated on the next layout pass; defer so the view exists.
+        var delay = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(180) };
+        delay.Tick += (_, _) =>
         {
-            case "toast":
-                ShowToast("تم تثبيت التعريب بنجاح");
-                SnapToastVisible();
-                break;
-            case "warn":
-                loc?.ApplyShotAction("warn-log");
-                ShowToast("أكمل المسارات أولاً", ToastKind.Warn);
-                SnapToastVisible();
-                break;
-            default:
-                loc?.ApplyShotAction(action);
-                break;
-        }
+            delay.Stop();
+            UpdateLayout();
+            var loc = FindVisualChild<LocalizationView>(PageContent);
+            switch (action)
+            {
+                case "toast":
+                    ShowToast("تم تثبيت التعريب بنجاح");
+                    SnapToastVisible();
+                    break;
+                case "warn":
+                    loc?.ApplyShotAction("warn-log");
+                    ShowToast("أكمل المسارات أولاً", ToastKind.Warn);
+                    SnapToastVisible();
+                    break;
+                default:
+                    loc?.ApplyShotAction(action);
+                    break;
+            }
+        };
+        delay.Start();
     }
 
     private static T? FindVisualChild<T>(DependencyObject root) where T : DependencyObject
